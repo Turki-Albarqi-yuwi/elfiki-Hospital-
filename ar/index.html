@@ -1,0 +1,1181 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="csrf-token" content="gh-pages-demo-token">
+    <link id="siteFavicon" rel="icon" type="image/svg+xml"
+          href="/elfiki-Hospital-/static/img/favicon.svg"
+          data-light-href="/elfiki-Hospital-/static/img/favicon.svg"
+          data-dark-href="/elfiki-Hospital-/static/img/favicon-dark.svg">
+    <title>الرئيسية | مستشفى الفكي</title>
+
+    <!-- Prevent theme and display-preference FOUC before styles paint -->
+    <script>
+        (function () {
+            var p = {};
+            try { p = JSON.parse(localStorage.getItem("prefs")) || {}; } catch (e) {}
+            var html = document.documentElement;
+            var theme = p.theme === "dark" ? "dark" : "light";
+            html.dataset.theme = theme;
+            var meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.content = theme;
+            var fav = document.getElementById("siteFavicon");
+            if (fav) fav.href = theme === "dark" ? fav.dataset.darkHref : fav.dataset.lightHref;
+            if (p.textSize) html.style.fontSize = p.textSize + "%";
+            if (p.guiSize && p.guiSize !== 100) html.style.zoom = p.guiSize / 100;
+            if (p.brightness && p.brightness < 100) html.style.filter = "brightness(" + p.brightness + "%)";
+        })();
+    </script>
+
+    <!-- Matched bilingual foundry pairing: IBM Plex Sans (Latin) + IBM Plex Sans Arabic (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/elfiki-Hospital-/static/style.css?v=11">
+    <script>window.I18N = {"ai_on": "\u062a\u0645 \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0642\u0627\u0631\u0626 \u0627\u0644\u0635\u0648\u062a\u064a.", "booked": "\u0645\u062d\u062c\u0648\u0632", "critical": "\u062d\u0631\u062c", "error_loading": "\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644. \u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.", "full": "\u0645\u0645\u062a\u0644\u0626", "icu_only": "\u0627\u0644\u0639\u0646\u0627\u064a\u0629 \u0627\u0644\u0645\u0631\u0643\u0632\u0629: \u064a\u0631\u062a\u0651\u0628 \u0627\u0644\u0637\u0627\u0642\u0645 \u0627\u0644\u0637\u0628\u064a \u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a", "loading": "\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u062d\u0645\u064a\u0644\u2026", "next_month": "\u0627\u0644\u0634\u0647\u0631 \u0627\u0644\u062a\u0627\u0644\u064a", "no_slots": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0623\u0648\u0642\u0627\u062a \u0645\u062a\u0627\u062d\u0629 \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u064a\u0648\u0645.", "patient_in_room": "\u0627\u0644\u0645\u0631\u064a\u0636 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u063a\u0631\u0641\u0629", "patient_not_found": "\u0644\u0627 \u064a\u0648\u062c\u062f \u0645\u0631\u064a\u0636 \u0645\u0646\u0648\u064e\u0651\u0645 \u0628\u0647\u0630\u0627 \u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0631\u0642\u0645 \u0627\u0644\u063a\u0631\u0641\u0629. \u064a\u0631\u062c\u0649 \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628\u0629.", "phone_short": "\u064a\u062c\u0628 \u0623\u0646 \u064a\u062d\u062a\u0648\u064a \u0631\u0642\u0645 \u0627\u0644\u0647\u0627\u062a\u0641 \u0639\u0644\u0649 10 \u0623\u0631\u0642\u0627\u0645 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.", "pick_date": "\u064a\u0631\u062c\u0649 \u0627\u062e\u062a\u064a\u0627\u0631 \u062a\u0627\u0631\u064a\u062e \u0645\u0646 \u0627\u0644\u062a\u0642\u0648\u064a\u0645.", "pick_date_first": "\u0627\u062e\u062a\u0631 \u062a\u0627\u0631\u064a\u062e\u0627\u064b\u060c \u062b\u0645 \u0627\u0643\u062a\u0628 \u0627\u0633\u0645 \u0627\u0644\u0645\u0631\u064a\u0636 \u0623\u0648 \u0631\u0642\u0645 \u063a\u0631\u0641\u062a\u0647 \u0648\u0627\u0636\u063a\u0637 \u0628\u062d\u062b.", "pick_doctor_date": "\u0627\u062e\u062a\u0631 \u0627\u0644\u0637\u0628\u064a\u0628 \u0648\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0644\u0639\u0631\u0636 \u0627\u0644\u0623\u0648\u0642\u0627\u062a \u0627\u0644\u0645\u062a\u0627\u062d\u0629.", "pick_patient": "\u064a\u0631\u062c\u0649 \u0627\u062e\u062a\u064a\u0627\u0631 \u0627\u0644\u0645\u0631\u064a\u0636.", "pick_patient_first": "\u0627\u062e\u062a\u0631 \u0645\u0631\u064a\u0636\u0627\u064b \u0644\u0639\u0631\u0636 \u0627\u0644\u0623\u0648\u0642\u0627\u062a.", "pick_time": "\u064a\u0631\u062c\u0649 \u0627\u062e\u062a\u064a\u0627\u0631 \u0627\u0644\u0648\u0642\u062a.", "prev_month": "\u0627\u0644\u0634\u0647\u0631 \u0627\u0644\u0633\u0627\u0628\u0642", "room": "\u0627\u0644\u063a\u0631\u0641\u0629", "selected_date": "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0645\u062e\u062a\u0627\u0631", "stable": "\u0645\u0633\u062a\u0642\u0631", "summary_empty": "\u0644\u0645 \u064a\u064f\u062e\u062a\u0631 \u0628\u0639\u062f", "test_voice_text": "\u0645\u0631\u062d\u0628\u0627\u064b\u060c \u0647\u0630\u0627 \u0647\u0648 \u0627\u0644\u0642\u0627\u0631\u0626 \u0627\u0644\u0635\u0648\u062a\u064a \u0644\u0645\u0633\u062a\u0634\u0641\u0649 \u0627\u0644\u0641\u0643\u064a.", "visits_count": "\u0632\u064a\u0627\u0631\u0629 \u0645\u062d\u062c\u0648\u0632\u0629 \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u064a\u0648\u0645"};</script>
+    <script>window.DEMO_I18N = {"home": "الرئيسية", "nav_menu": "القائمة", "nav_primary": "التنقل الرئيسي", "skip_to_content": "انتقل إلى المحتوى الرئيسي", "theme_toggle": "تبديل المظهر", "ai_reader": "القارئ الصوتي", "ai_reader_hint": "يقرأ الصفحة بصوت عالٍ. اضغط على أي نص لسماعه.", "phone_label": "الهاتف", "email_label": "البريد الإلكتروني", "emergency_247": "الطوارئ 24/7", "caption_consult": "العيادات الخارجية التخصصية، شقراء", "caption_ward": "أجنحة التنويم والعناية الفندقية", "brand_tagline": "المركز الطبي، شقراء", "footer_rights": "مستشفى الفكي الطبي، شقراء", "visit_pass_title": "أوقات الزيارة", "visit_morning": "الفترة الصباحية", "visit_evening": "الفترة المسائية", "visit_morning_time": "10:00 ص إلى 1:00 م", "visit_evening_time": "4:00 م إلى 8:00 م", "phone_placeholder": "+966 5X XXX XXXX", "welcome": "مرحباً بكم في", "hero_headline": "رعاية طبية موثوقة في شقراء", "hero_sub": "احجز موعدك في العيادات التخصصية مع نخبة الأطباء أو نسّق زيارة لمريض منوّم في أقل من دقيقة.", "hero_cta": "احجز موعداً الآن", "home_sub": "ماذا تريد أن تفعل اليوم؟", "quick_book_title": "البحث السريع عن موعد", "quick_book_btn": "عرض الأوقات المتاحة", "quick_all_doctors": "أي طبيب متاح", "clinics_heading": "العيادات والأقسام الطبية", "clinics_sub": "خمس عيادات تخصصية تعمل من الأحد إلى الخميس بطاقم طبي متكامل.", "book_clinic": "عرض الجدول", "physicians_count": "{n} أطباء مختصون", "doctors_heading": "نخبة الأطباء المختصين", "doctors_sub": "اختر التخصص لاستعراض الأطباء والانتقال مباشرة إلى مواعيدهم المتاحة.", "filter_all": "جميع التخصصات", "book_doctor": "حجز موعد", "journey_heading": "خطوات حجز الموعد", "journey_sub": "حجز إلكتروني مباشر مع تحقق فوري من الأوقات المتاحة دون انتظار.", "journey_s1_title": "اختر العيادة والطبيب", "journey_s1_desc": "تصفح الأطباء المتاحين في طب الأسنان، القلب، الجلدية، العظام، وعلم النفس.", "journey_s2_title": "حدّد الموعد المناسب", "journey_s2_desc": "استعرض الأيام المتاحة حتى 90 يوماً مقدماً مع عرض فوري للأوقات الشاغرة كل 30 دقيقة.", "journey_s3_title": "تأكيد فوري في الجدول", "journey_s3_desc": "يُسجّل موعدك مباشرة في نظام المستشفى مع حماية تلقائية تمنع تضارب المواعيد.", "visit_section_title": "زيارة المرضى المنوّمين", "visit_section_desc": "ابحث بخصوصية باسم المريض الكامل أو رقم الغرفة واحجز فترة زيارة هادئة ومنظّمة مدتها 30 دقيقة.", "visit_cta": "حجز موعد زيارة", "hours_heading": "أوقات العيادات والزيارة", "outpatient_hours_title": "العيادات الخارجية", "outpatient_hours_days": "الأحد إلى الخميس", "outpatient_hours_time": "8:00 ص إلى 2:00 م", "outpatient_hours_detail": "استشارات تخصصية كل 30 دقيقة، متاحة للحجز حتى 90 يوماً مقدماً. تغلق الجمعة والسبت.", "inpatient_hours_title": "زيارة المرضى المنوّمين", "inpatient_hours_days": "مفتوحة يومياً", "inpatient_hours_time": "10:00 ص إلى 1:00 م، و4:00 م إلى 8:00 م", "inpatient_hours_detail": "زائران كحد أقصى في كل فترة للأجنحة المستقرة. زيارات العناية المركزة تُنسّق عبر الطاقم الطبي.", "quick_access_heading": "إمكانية الوصول وبوابة الموظفين", "appt_title": "حجز موعد", "appt_desc": "احجز موعداً عند أحد أطبائنا المختصين.", "visit_title": "حجز زيارة", "visit_desc": "زُر مريضاً منوّماً في المستشفى.", "settings_title": "الإعدادات", "settings_desc": "حجم الخط ومقياس الواجهة والسطوع والقارئ الصوتي.", "employees_title": "الموظفون", "employees_desc": "دخول الأطباء والموارد البشرية والصيدلية والإدارة.", "summary_title": "بطاقة الموعد", "summary_patient": "المريض", "summary_clinic": "القسم", "summary_doctor": "الطبيب", "summary_date": "التاريخ", "summary_time": "الوقت", "summary_empty": "لم يُختر بعد", "step_patient": "بيانات المريض", "step_clinic": "القسم والطبيب", "step_schedule": "التاريخ والوقت", "step_visitor": "بيانات الزائر", "step_find_patient": "البحث عن المريض المنوّم", "login_sub": "سجّل الدخول برقمك الوظيفي للوصول إلى جداول العيادات وسجلات المرضى والعمليات.", "phone": "رقم الهاتف", "phone_hint": "10 أرقام على الأقل", "date": "التاريخ", "time": "الوقت", "choose": "-- اختر --", "loading": "جارٍ التحميل…", "error_loading": "تعذّر التحميل. حاول مرة أخرى.", "patient_name": "اسم المريض", "specialty": "التخصص", "choose_specialty": "-- اختر التخصص --", "doctor": "الطبيب", "choose_doctor": "-- اختر الطبيب --", "appt_hours": "المواعيد: من الأحد إلى الخميس، من 8:00 ص إلى 2:00 م، كل 30 دقيقة", "pick_doctor_date": "اختر الطبيب والتاريخ لعرض الأوقات المتاحة.", "no_slots": "لا توجد أوقات متاحة في هذا اليوم.", "booked": "محجوز", "book_appt_btn": "احجز الموعد", "pick_date": "يرجى اختيار تاريخ من التقويم.", "pick_time": "يرجى اختيار الوقت.", "visitor_name": "اسم الزائر", "visiting_hours": "أوقات الزيارة: 10:00 ص إلى 1:00 م و 4:00 م إلى 8:00 م", "visit_date": "تاريخ الزيارة", "patient_room": "المريض والغرفة", "pick_date_first": "اختر تاريخاً، ثم اكتب اسم المريض أو رقم غرفته واضغط بحث.", "pick_patient_first": "اختر مريضاً لعرض الأوقات.", "visits_count": "زيارة محجوزة في هذا اليوم", "icu_only": "العناية المركزة: يرتّب الطاقم الطبي الزيارات", "stable": "مستقر", "critical": "حرج", "room": "الغرفة", "visit_time": "وقت الزيارة", "full": "ممتلئ", "book_visit_btn": "احجز الزيارة", "pick_patient": "يرجى اختيار المريض.", "timeline_legend": "كل نقطة تمثل زيارة محجوزة في ذلك اليوم.", "settings_sub": "تُحفظ هذه الإعدادات على هذا الجهاز وتُطبَّق على كل الصفحات.", "text_size": "حجم الخط", "gui_size": "حجم الواجهة", "ai_volume": "مستوى صوت القارئ", "brightness": "السطوع", "test_voice": "تجربة الصوت", "test_voice_text": "مرحباً، هذا هو القارئ الصوتي لمستشفى الفكي.", "reset": "إعادة الضبط", "saved_auto": "تُحفظ التغييرات تلقائياً.", "staff_login": "دخول الموظفين", "emp_id": "الرقم الوظيفي", "password": "كلمة المرور", "login_btn": "دخول", "welcome_user": "مرحباً، {name}", "logout": "تسجيل الخروج", "role_CEO": "الرئيس التنفيذي", "role_HR": "الموارد البشرية", "role_PHARMACIST": "صيدلي", "role_DOCTOR": "طبيب", "role_STAFF": "موظف", "my_patients": "مرضاي", "all_patients": "مرضى الأطباء", "employees_tab": "الموظفون", "pharmacy_tab": "الصيدلية", "log_tab": "سجل النشاط", "appointments": "المواعيد", "admitted": "المرضى المنوّمون تحت العلاج", "col_id": "الرقم", "col_patient": "المريض", "col_phone": "الهاتف", "col_date": "التاريخ", "col_time": "الوقت", "col_doctor": "الطبيب", "col_specialty": "التخصص", "col_room": "الغرفة", "col_type": "الحالة", "col_since": "بداية العلاج", "col_name": "الاسم", "col_job": "المسمى الوظيفي", "col_dept": "القسم", "col_role": "الدور", "col_action": "إجراء", "col_med": "الدواء", "col_qty": "الكمية", "col_pharmacy": "الصيدلية", "col_when": "التاريخ / الوقت", "col_event": "الحدث", "col_who": "بواسطة", "col_details": "التفاصيل", "col_ip": "عنوان IP", "col_total": "الإجمالي", "col_status": "الحالة", "upcoming": "قادم", "past": "سابق", "no_rows": "لا توجد بيانات.", "hire_title": "توظيف موظف جديد", "hire_btn": "توظيف", "hire_type": "النوع", "type_DOCTOR": "طبيب", "type_MEDICAL": "طاقم طبي آخر (تمريض…)", "type_PHARMACIST": "صيدلي", "type_HR": "موارد بشرية", "type_STAFF": "موظف غير طبي", "job_title_spec": "المسمى الوظيفي / التخصص", "kick": "فصل", "confirm_kick": "هل تريد فصل {name} من المستشفى؟", "you": "(أنت)", "protected": "محمي", "prescriptions": "وصفات المرضى (الأدوية المصروفة)", "stock_title": "توفر الأدوية", "pharmacy_stock": "مخزون الصيدلية", "st_in": "متوفر", "st_low": "مخزون منخفض", "st_wh": "متوفر في مستودع آخر فقط", "st_out": "غير متوفر", "staff_no_access": "لا توجد لوحة تحكم لحسابك. يرجى التواصل مع الموارد البشرية.", "ev_LOGIN": "تسجيل دخول", "ev_LOGIN_FAILED": "محاولة دخول فاشلة", "ev_LOGOUT": "تسجيل خروج", "ev_APPOINTMENT": "حجز موعد", "ev_VISIT": "حجز زيارة", "ev_HIRE": "توظيف", "ev_KICK": "فصل", "fill_all": "يرجى تعبئة جميع الحقول.", "phone_short": "يجب أن يحتوي رقم الهاتف على 10 أرقام على الأقل.", "past_date": "يرجى اختيار تاريخ اليوم أو تاريخ لاحق.", "bad_time": "يرجى اختيار أحد الأوقات المتاحة.", "doctor_mismatch": "هذا الطبيب لا يعمل في التخصص المختار.", "slot_taken": "لدى هذا الطبيب موعد في نفس التاريخ والوقت. يرجى اختيار وقت آخر.", "appt_ok": "تم حجز الموعد بنجاح", "visit_ok": "تم حجز الزيارة بنجاح، وهي بانتظار موافقة الطاقم الطبي.", "visit_dup": "لديك زيارة محجوزة لهذا المريض في نفس الوقت.", "visit_full": "هذا الوقت ممتلئ لهذا المريض (زائران كحد أقصى). يرجى اختيار وقت آخر.", "critical_visit": "زيارة المرضى في الحالات الحرجة تتطلب موافقة الطاقم الطبي.", "db_error": "خطأ في قاعدة البيانات: {msg}", "login_failed": "الرقم الوظيفي أو كلمة المرور غير صحيحة.", "login_required": "يرجى تسجيل الدخول أولاً.", "no_permission": "ليست لديك صلاحية للقيام بذلك.", "logged_out": "تم تسجيل الخروج.", "hire_fields": "الاسم والنوع والمسمى الوظيفي والقسم حقول مطلوبة.", "hired": "تم توظيف {name}. الرقم الوظيفي: {id}، كلمة المرور: {pw}", "kicked": "تم فصل {name}.", "cant_kick_ceo": "لا يمكن فصل الرئيس التنفيذي.", "cant_kick_self": "لا يمكنك فصل نفسك.", "not_found": "الموظف غير موجود.", "db_down_title": "تعذّر الاتصال بقاعدة البيانات", "db_check": "تأكد من:", "db_c1": "أن خادم MySQL يعمل.", "db_c2": "أنك شغّلت sql/schema_eer.sql ثم sql/website_addon.sql.", "db_c3": "صحة DB_USER و DB_PASSWORD في أعلى ملف app.py.", "prev_month": "الشهر السابق", "next_month": "الشهر التالي", "selected_date": "التاريخ المختار", "ai_on": "تم تشغيل القارئ الصوتي.", "patient_query": "اسم المريض الكامل أو رقم الغرفة", "patient_query_hint": "حفاظاً على الخصوصية، اكتب اسم المريض الكامل كما هو أو رقم غرفته (مثل Ward A-12).", "find_btn": "بحث", "patient_not_found": "لا يوجد مريض منوَّم بهذا الاسم أو رقم الغرفة. يرجى التحقق من الكتابة.", "patient_in_room": "المريض في هذه الغرفة", "too_far": "الحجز متاح حتى {days} يوماً مقدماً.", "clinic_closed": "العيادات مغلقة يومي الجمعة والسبت. يرجى اختيار يوم من الأحد إلى الخميس.", "csrf_failed": "انتهت صلاحية الجلسة. يرجى المحاولة مرة أخرى.", "too_many_logins": "محاولات كثيرة بكلمة مرور خاطئة. يرجى الانتظار {minutes} دقائق ثم المحاولة مرة أخرى.", "pw_title": "تغيير كلمة المرور", "pw_current": "كلمة المرور الحالية", "pw_new": "كلمة المرور الجديدة", "pw_confirm": "أعد كتابة كلمة المرور الجديدة", "pw_hint": "{n} أحرف على الأقل، ولا تكون pass123.", "pw_btn": "تغيير كلمة المرور", "pw_wrong_current": "كلمة المرور الحالية غير صحيحة.", "pw_too_short": "يجب أن تتكون كلمة المرور الجديدة من {n} أحرف على الأقل.", "pw_mismatch": "كلمتا المرور الجديدتان غير متطابقتين.", "pw_same": "اختر كلمة مرور جديدة تختلف عن كلمتك الحالية وعن pass123.", "pw_changed": "تم تغيير كلمة المرور.", "pw_default_warning": "ما زلت تستخدم كلمة المرور الافتراضية (pass123). يرجى تغييرها:", "ev_PASSWORD": "تغيير كلمة المرور", "kick_appts": "مواعيده القادمة: {same} نُقلت إلى طبيب آخر في نفس الوقت، و{moved} نُقلت إلى أقرب وقت متاح، و{hold} معلّقة حتى يتوفر طبيب.", "on_hold": "معلّق", "on_hold_hint": "بانتظار طبيب متاح في هذا التخصص. سيُحجز تلقائياً.", "ev_REBOOKED": "حجز من قائمة الانتظار", "col_action_doc": "إجراء", "admit": "تنويم", "admit_as": "التنويم كـ", "room_ward": "الجناح", "room_icu": "سرير العناية المركزة", "room_label": "الجناح (مستقر) أو سرير العناية المركزة (حرج)", "admit_btn": "تنويم المريض", "admitted_tag": "منوَّم", "discharge": "خروج", "confirm_discharge": "إخراج {name}؟ سينتهي العلاج ويغادر المريض المستشفى.", "admit_fields": "اختر مستقر أو حرج واكتب الجناح أو سرير العناية المركزة.", "room_too_long": "اسم الجناح أو السرير طويل جداً.", "already_admitted": "{name} منوَّم بالفعل.", "bed_taken": "سرير العناية المركزة {room} مشغول. يرجى اختيار سرير آخر.", "admitted_ok": "تم تنويم {name} ({room}).", "discharged_ok": "تم إخراج {name} ويمكنه العودة إلى المنزل.", "ev_ADMIT": "تنويم", "ev_DISCHARGE": "خروج", "gallery_heading": "{specialty} بالصور", "gallery_alt": "صورة {specialty} رقم {n}", "photo_credits": "حقوق الصور", "credits_title": "حقوق الصور", "credits_intro": "الصور في الصفحة الرئيسية صور حرة الاستخدام (ملكية عامة أو CC0 أو CC BY أو CC BY-SA). شكراً لكل المصورين.", "col_photo": "الصورة", "col_title": "العنوان", "col_author": "المصور", "col_license": "الترخيص", "col_source": "المصدر", "view_source": "عرض الأصل"};window.DEMO_DB_AR = {"Elfiki-hospital": "مستشفى الفكي", "Shaqra, Saudi Arabia": "شقراء، المملكة العربية السعودية", "Riyadh, Saudi Arabia": "شقراء، المملكة العربية السعودية", "Administration": "الإدارة", "Emergency": "الطوارئ", "Pharmacy": "الصيدلية", "Intensive Care": "العناية المركزة", "Outpatients": "العيادات الخارجية", "Dentistry": "طب الأسنان", "Psychology": "علم النفس", "Cardiology": "أمراض القلب", "Dermatology": "الأمراض الجلدية", "Orthopedics": "جراحة العظام", "Dentist": "طبيب أسنان", "Psychologist": "أخصائي نفسي", "Cardiologist": "طبيب قلب", "Dermatologist": "طبيب جلدية", "Orthopedic Surgeon": "جراح عظام", "Emergency Medicine": "طب الطوارئ", "Critical Care": "العناية الحرجة", "Family Medicine": "طب الأسرة", "Nursing": "التمريض", "Pharmacist": "صيدلي", "HR Manager": "مدير الموارد البشرية", "Chief Executive Officer": "الرئيس التنفيذي", "Hospital Director": "مدير المستشفى"};</script>
+    <script src="/elfiki-Hospital-/static/demo-engine.js?v=1" defer></script>
+    <script src="/elfiki-Hospital-/static/app.js?v=11" defer></script>
+</head>
+<body class="page-home">
+    <a class="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
+
+    <!-- Tier 1: Clinical Utility Ribbon -->
+    <div class="utility-bar topbar">
+        <div class="utility-inner">
+            <div class="utility-info">
+                
+                <span class="utility-location">شقراء، المملكة العربية السعودية</span>
+                
+            </div>
+
+            <div class="topbar-controls">
+                <button type="button" id="themeToggle" class="icon-btn"
+                        aria-label="تبديل المظهر" title="تبديل المظهر">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.5"/>
+                        <path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+                    </svg>
+                </button>
+
+                <label class="ai-switch" title="يقرأ الصفحة بصوت عالٍ. اضغط على أي نص لسماعه.">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9v6h4l5 4V5L8 9z"/>
+                        <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/>
+                    </svg>
+                    <span class="ai-label">القارئ الصوتي</span>
+                    <input type="checkbox" id="aiToggle" role="switch">
+                    <span class="track" aria-hidden="true"></span>
+                </label>
+
+                <a class="lang-btn"
+                   href="/elfiki-Hospital-/"
+                   lang="en">
+                    English
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tier 2: Main Sticky Clinical Navbar -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="/elfiki-Hospital-/ar/" class="brand-link">
+                <span class="asclepius-wrap brand-asclepius" aria-hidden="true">
+    
+    <img class="logo-for-light" src="/elfiki-Hospital-/static/img/logo-asclepius.svg" alt="" width="24" height="52">
+    <img class="logo-for-dark" src="/elfiki-Hospital-/static/img/logo-asclepius-dark.svg" alt="" width="24" height="52">
+    
+</span>
+                <span class="brand-text">
+                    <span class="brand-name">مستشفى الفكي</span>
+                    <span class="brand-sub">المركز الطبي، شقراء</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="التنقل الرئيسي">
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        popovertarget="site-menu"
+                        popovertargetaction="toggle"
+                        aria-controls="site-menu"
+                        aria-label="القائمة">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <span class="menu-toggle-label">القائمة</span>
+                </button>
+
+                <ul id="site-menu" class="site-menu">
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/" aria-current="page">
+                            الرئيسية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/appointment/" >
+                            حجز موعد
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/visit/" >
+                            حجز زيارة
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/employees/" >
+                            الموظفون
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/settings/" >
+                            الإعدادات
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            
+            <a href="/elfiki-Hospital-/ar/appointment/" class="btn btn-nav nav-cta">
+                <span>احجز موعداً الآن</span>
+                <span class="btn-well btn-well-sm" aria-hidden="true">
+                    <svg class="dir-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </span>
+            </a>
+            
+        </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+        
+            
+        
+
+        
+<!-- Daylight Hospital Hero + Speed-to-Care Quick Appointment Finder -->
+<section class="hero-wrapper">
+    <div class="hero-stage">
+        <img class="hero-media"
+             src="/elfiki-Hospital-/static/img/hospital-hero.jpg"
+             alt="Elfiki-hospital"
+             width="1376"
+             height="768"
+             fetchpriority="high">
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-content">
+            <h1>رعاية طبية موثوقة في شقراء</h1>
+            <p class="hero-lead">احجز موعدك في العيادات التخصصية مع نخبة الأطباء أو نسّق زيارة لمريض منوّم في أقل من دقيقة.</p>
+            <div class="hero-actions">
+                <a href="/elfiki-Hospital-/ar/appointment/" class="btn btn-hero btn-signature">
+                    <span>احجز موعداً الآن</span>
+                    <span class="btn-well" aria-hidden="true">
+                        <svg class="dir-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 10h12M11 5l5 5-5 5"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Appointment Finder Dock (inspired by HMG / Fakeeh Care speed-to-care UX) -->
+    
+    <div class="dock-container">
+        <div class="quick-dock-wrap">
+            <div class="quick-dock-head">
+                <span class="dock-title">البحث السريع عن موعد</span>
+                <span class="dock-hours num">الأحد إلى الخميس · 8:00 ص إلى 2:00 م</span>
+            </div>
+            <form action="/elfiki-Hospital-/ar/appointment/" method="GET" class="quick-dock" id="quickBookForm" aria-label="البحث السريع عن موعد">
+                <div class="dock-field">
+                    <label for="qb_dept">التخصص</label>
+                    <select id="qb_dept" name="dept">
+                        <option value="">-- اختر التخصص --</option>
+                        
+                            <option value="6">طب الأسنان</option>
+                        
+                            <option value="7">علم النفس</option>
+                        
+                            <option value="8">أمراض القلب</option>
+                        
+                            <option value="9">الأمراض الجلدية</option>
+                        
+                            <option value="10">جراحة العظام</option>
+                        
+                    </select>
+                </div>
+
+                <div class="dock-field">
+                    <label for="qb_doctor">الطبيب</label>
+                    <select id="qb_doctor" name="doctor">
+                        <option value="">أي طبيب متاح</option>
+                        
+                            <option value="721" data-dept="6">Dr. Reem Al-Shehri</option>
+                        
+                            <option value="722" data-dept="6">Dr. Lama Al-Harbi</option>
+                        
+                            <option value="731" data-dept="7">Dr. Turki Al-Barqi</option>
+                        
+                            <option value="732" data-dept="7">Dr. Nasser Al-Otaibi</option>
+                        
+                            <option value="741" data-dept="8">Dr. Sultan Al-Qahtani</option>
+                        
+                            <option value="742" data-dept="8">Dr. Abeer Al-Dossary</option>
+                        
+                            <option value="751" data-dept="9">Dr. Hessa Al-Anazi</option>
+                        
+                            <option value="752" data-dept="9">Dr. Faisal Al-Shammari</option>
+                        
+                            <option value="761" data-dept="10">Dr. Majed Al-Ghamdi</option>
+                        
+                            <option value="762" data-dept="10">Dr. Noura Al-Subaie</option>
+                        
+                    </select>
+                </div>
+
+                <div class="dock-submit">
+                    <button type="submit" class="btn btn-primary btn-signature">
+                        <span>عرض الأوقات المتاحة</span>
+                        <span class="btn-well" aria-hidden="true">
+                            <svg class="dir-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 10h12M11 5l5 5-5 5"/>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+</section>
+
+<!-- Medical Departments with real clinical department photography -->
+<section class="home-section dept-section">
+    <div class="section-shell">
+        <div class="section-intro" data-reveal>
+            <h2>العيادات والأقسام الطبية</h2>
+            <p class="section-copy">خمس عيادات تخصصية تعمل من الأحد إلى الخميس بطاقم طبي متكامل.</p>
+        </div>
+
+        
+        <div class="dept-grid">
+            
+            <a href="/elfiki-Hospital-/ar/appointment/?dept=6" class="dept-card" data-reveal style="--reveal-i: 0">
+                <div class="dept-media">
+                    <img src="/elfiki-Hospital-/static/img/dept-dentistry.jpg"
+                         alt="طب الأسنان"
+                         width="800"
+                         height="500"
+                         loading="lazy"
+                         decoding="async">
+                </div>
+                <div class="dept-content">
+                    <div class="dept-body">
+                        <h3>طب الأسنان</h3>
+                        <p class="dept-docs">
+                            Dr. Reem Al-Shehri, Dr. Lama Al-Harbi
+                        </p>
+                    </div>
+                    <span class="dept-footer">
+                        <span class="dept-count num">2 أطباء مختصون</span>
+                        <span class="dept-link">
+                            <span>عرض الجدول</span>
+                            <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 10h12M11 5l5 5-5 5"/>
+                            </svg>
+                        </span>
+                    </span>
+                </div>
+            </a>
+            
+            <a href="/elfiki-Hospital-/ar/appointment/?dept=7" class="dept-card" data-reveal style="--reveal-i: 1">
+                <div class="dept-media">
+                    <img src="/elfiki-Hospital-/static/img/dept-psychology.jpg"
+                         alt="علم النفس"
+                         width="800"
+                         height="500"
+                         loading="lazy"
+                         decoding="async">
+                </div>
+                <div class="dept-content">
+                    <div class="dept-body">
+                        <h3>علم النفس</h3>
+                        <p class="dept-docs">
+                            Dr. Turki Al-Barqi, Dr. Nasser Al-Otaibi
+                        </p>
+                    </div>
+                    <span class="dept-footer">
+                        <span class="dept-count num">2 أطباء مختصون</span>
+                        <span class="dept-link">
+                            <span>عرض الجدول</span>
+                            <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 10h12M11 5l5 5-5 5"/>
+                            </svg>
+                        </span>
+                    </span>
+                </div>
+            </a>
+            
+            <a href="/elfiki-Hospital-/ar/appointment/?dept=8" class="dept-card" data-reveal style="--reveal-i: 2">
+                <div class="dept-media">
+                    <img src="/elfiki-Hospital-/static/img/dept-cardiology.jpg"
+                         alt="أمراض القلب"
+                         width="800"
+                         height="500"
+                         loading="lazy"
+                         decoding="async">
+                </div>
+                <div class="dept-content">
+                    <div class="dept-body">
+                        <h3>أمراض القلب</h3>
+                        <p class="dept-docs">
+                            Dr. Sultan Al-Qahtani, Dr. Abeer Al-Dossary
+                        </p>
+                    </div>
+                    <span class="dept-footer">
+                        <span class="dept-count num">2 أطباء مختصون</span>
+                        <span class="dept-link">
+                            <span>عرض الجدول</span>
+                            <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 10h12M11 5l5 5-5 5"/>
+                            </svg>
+                        </span>
+                    </span>
+                </div>
+            </a>
+            
+            <a href="/elfiki-Hospital-/ar/appointment/?dept=9" class="dept-card" data-reveal style="--reveal-i: 3">
+                <div class="dept-media">
+                    <img src="/elfiki-Hospital-/static/img/dept-dermatology.jpg"
+                         alt="الأمراض الجلدية"
+                         width="800"
+                         height="500"
+                         loading="lazy"
+                         decoding="async">
+                </div>
+                <div class="dept-content">
+                    <div class="dept-body">
+                        <h3>الأمراض الجلدية</h3>
+                        <p class="dept-docs">
+                            Dr. Hessa Al-Anazi, Dr. Faisal Al-Shammari
+                        </p>
+                    </div>
+                    <span class="dept-footer">
+                        <span class="dept-count num">2 أطباء مختصون</span>
+                        <span class="dept-link">
+                            <span>عرض الجدول</span>
+                            <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 10h12M11 5l5 5-5 5"/>
+                            </svg>
+                        </span>
+                    </span>
+                </div>
+            </a>
+            
+            <a href="/elfiki-Hospital-/ar/appointment/?dept=10" class="dept-card" data-reveal style="--reveal-i: 4">
+                <div class="dept-media">
+                    <img src="/elfiki-Hospital-/static/img/dept-orthopedics.jpg"
+                         alt="جراحة العظام"
+                         width="800"
+                         height="500"
+                         loading="lazy"
+                         decoding="async">
+                </div>
+                <div class="dept-content">
+                    <div class="dept-body">
+                        <h3>جراحة العظام</h3>
+                        <p class="dept-docs">
+                            Dr. Majed Al-Ghamdi, Dr. Noura Al-Subaie
+                        </p>
+                    </div>
+                    <span class="dept-footer">
+                        <span class="dept-count num">2 أطباء مختصون</span>
+                        <span class="dept-link">
+                            <span>عرض الجدول</span>
+                            <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 10h12M11 5l5 5-5 5"/>
+                            </svg>
+                        </span>
+                    </span>
+                </div>
+            </a>
+            
+        </div>
+        
+    </div>
+</section>
+
+<!-- Interactive Filterable Specialists Directory (direct 1-click jump to physician schedule) -->
+
+<section class="home-section doctors-section">
+    <div class="section-shell">
+        <div class="section-head-row" data-reveal>
+            <div class="section-intro">
+                <h2>نخبة الأطباء المختصين</h2>
+                <p class="section-copy">اختر التخصص لاستعراض الأطباء والانتقال مباشرة إلى مواعيدهم المتاحة.</p>
+            </div>
+        </div>
+
+        <div class="specialty-tabs" role="tablist" aria-label="العيادات والأقسام الطبية" id="doctorFilterTabs" data-reveal>
+            <span class="tab-slider" aria-hidden="true"></span>
+            <button type="button" role="tab" class="spec-tab" data-filter="all" aria-selected="true">
+                جميع التخصصات
+            </button>
+            
+            <button type="button" role="tab" class="spec-tab" data-filter="6" aria-selected="false">
+                طب الأسنان
+            </button>
+            
+            <button type="button" role="tab" class="spec-tab" data-filter="7" aria-selected="false">
+                علم النفس
+            </button>
+            
+            <button type="button" role="tab" class="spec-tab" data-filter="8" aria-selected="false">
+                أمراض القلب
+            </button>
+            
+            <button type="button" role="tab" class="spec-tab" data-filter="9" aria-selected="false">
+                الأمراض الجلدية
+            </button>
+            
+            <button type="button" role="tab" class="spec-tab" data-filter="10" aria-selected="false">
+                جراحة العظام
+            </button>
+            
+        </div>
+
+        <div class="doctor-grid" id="doctorGrid">
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="6" data-reveal style="--reveal-i: 0">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">RA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Reem Al-Shehri</h3>
+                        <p class="doctor-spec">طبيب أسنان · <span class="doctor-dept-inline">طب الأسنان</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=6&amp;doctor=721" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="6" data-reveal style="--reveal-i: 1">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">LA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Lama Al-Harbi</h3>
+                        <p class="doctor-spec">طبيب أسنان · <span class="doctor-dept-inline">طب الأسنان</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=6&amp;doctor=722" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="7" data-reveal style="--reveal-i: 2">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">TA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Turki Al-Barqi</h3>
+                        <p class="doctor-spec">أخصائي نفسي · <span class="doctor-dept-inline">علم النفس</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=7&amp;doctor=731" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="7" data-reveal style="--reveal-i: 3">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">NA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Nasser Al-Otaibi</h3>
+                        <p class="doctor-spec">أخصائي نفسي · <span class="doctor-dept-inline">علم النفس</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=7&amp;doctor=732" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="8" data-reveal style="--reveal-i: 0">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">SA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Sultan Al-Qahtani</h3>
+                        <p class="doctor-spec">طبيب قلب · <span class="doctor-dept-inline">أمراض القلب</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=8&amp;doctor=741" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="8" data-reveal style="--reveal-i: 1">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">AA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Abeer Al-Dossary</h3>
+                        <p class="doctor-spec">طبيب قلب · <span class="doctor-dept-inline">أمراض القلب</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=8&amp;doctor=742" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="9" data-reveal style="--reveal-i: 2">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">HA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Hessa Al-Anazi</h3>
+                        <p class="doctor-spec">طبيب جلدية · <span class="doctor-dept-inline">الأمراض الجلدية</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=9&amp;doctor=751" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="9" data-reveal style="--reveal-i: 3">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">FA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Faisal Al-Shammari</h3>
+                        <p class="doctor-spec">طبيب جلدية · <span class="doctor-dept-inline">الأمراض الجلدية</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=9&amp;doctor=752" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="10" data-reveal style="--reveal-i: 0">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">MA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Majed Al-Ghamdi</h3>
+                        <p class="doctor-spec">جراح عظام · <span class="doctor-dept-inline">جراحة العظام</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=10&amp;doctor=761" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+            
+            
+            
+            <article class="doctor-card" data-dept="10" data-reveal style="--reveal-i: 1">
+                <div class="doctor-head">
+                    <span class="doctor-monogram" aria-hidden="true">NA</span>
+                    <div class="doctor-id">
+                        <h3>Dr. Noura Al-Subaie</h3>
+                        <p class="doctor-spec">جراح عظام · <span class="doctor-dept-inline">جراحة العظام</span></p>
+                        <p class="doctor-hours num">الأحد إلى الخميس</p>
+                    </div>
+                </div>
+                <a href="/elfiki-Hospital-/ar/appointment/?dept=10&amp;doctor=762" class="doctor-book-link">
+                    <span>حجز موعد</span>
+                    <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </a>
+            </article>
+            
+        </div>
+
+        
+        
+        
+        
+        <div class="spec-gallery" data-dept="6" hidden>
+            <div class="spec-gallery-head">
+                <h3>طب الأسنان بالصور</h3>
+                <a href="/elfiki-Hospital-/ar/credits/#dentistry" class="spec-gallery-credits">حقوق الصور</a>
+            </div>
+            <ul class="spec-gallery-strip" tabindex="0" aria-label="طب الأسنان بالصور">
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/01.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 1" title="Dental exam DVIDS131700">
+                    <span class="spec-photo-credit"><bdi>Petty Officer 2nd Class Erik Barker</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/02.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 2" title="Geriatric patient receiving dental care">
+                    <span class="spec-photo-credit"><bdi>Kmmtrn</bdi> · CC BY-SA 4.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/03.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 3" title="US Navy 040127-N-5134H-002 Dental Technician Ramon Loporto, reviews the X-ray taken of her patient&#39;s teeth">
+                    <span class="spec-photo-credit"><bdi>U.S. Navy photo by Photographer&#39;s Mate 2nd Class Casey R. Hutchens.</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/04.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 4" title="Frail elderly patient receiving dental care">
+                    <span class="spec-photo-credit"><bdi>Warren Schneider</bdi> · CC BY-SA 4.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/05.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 5" title="Dentist Examining Patient’s Teeth with Dental Mirror">
+                    <span class="spec-photo-credit"><bdi>Jameswasswa</bdi> · CC BY-SA 4.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/06.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 6" title="Sailor performs a dental cleaning on a Colombian patient during Continuing Promise 2017 in Colombia. (32907780043)">
+                    <span class="spec-photo-credit"><bdi>Official U.S. Navy Page from United States of America</bdi> · CC BY 2.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/07.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 7" title="US Navy 100606-N-4044H-189 Lina Alsad examines the teeth of a Vietnamese patient during a Pacific Partnership 2010 dental civic action program">
+                    <span class="spec-photo-credit"><bdi>U.S. Navy photo by Mass Communication Specialist 2nd Class Eddie Harrison</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/08.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 8" title="US Navy 020729-N-1280S-001 A Dental Officer works on a Patient in the Ship&#39;s Dental Facility">
+                    <span class="spec-photo-credit"><bdi>U.S. Navy photo</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/09.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 9" title="Dental hygienist at work">
+                    <span class="spec-photo-credit"><bdi>photo taken by flickr user baskyes</bdi> · CC BY 2.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/10.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 10" title="Guantanamo dental clinic">
+                    <span class="spec-photo-credit"><bdi>Michael Baltz</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/11.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 11" title="Dr. James McCarl and dental assistant with young patient">
+                    <span class="spec-photo-credit"><bdi>Marjory Collins</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/12.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 12" title="Sussi Yamaguchi, left, a team lead with the University of San Diego Pre-Dental Society, observes as Indonesian army 1st Lt. Freddy Dharmawan prepares an Indonesian patient for a dental checkup aboard Military 120603-N-GW695-005">
+                    <span class="spec-photo-credit"><bdi>MC2 Stephen M. Votaw</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/13.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 13" title="Dental X-Ray">
+                    <span class="spec-photo-credit"><bdi>Clarck Desire</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/14.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 14" title="Tooth Extraction in Action- The 86th Dental Squadron (9478737)">
+                    <span class="spec-photo-credit"><bdi>U.S. Air Force photo by Airman Paden Henry</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/15.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 15" title="ORTHODONTIC REVERSE-PULL HEADGEAR - FEMALE PATIENT 16 HOURS DAILY WEAR">
+                    <span class="spec-photo-credit"><bdi>Orthodontist101</bdi> · CC0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/16.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 16" title="Pacific Partnership 2022 conducts dental exams at Mataniko Dental Clinic (7404260)">
+                    <span class="spec-photo-credit"><bdi>U.S. Navy photo by Petty Officer 3rd Class Raphael McCorey</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/17.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 17" title="Dental hygienist sees patient during Southern Care 2014 140626-A-ZP772-981">
+                    <span class="spec-photo-credit"><bdi>Capt. Charles An</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/18.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 18" title="US, Ghana treat dental patients during AL26 MEDREX (9666381)">
+                    <span class="spec-photo-credit"><bdi>U.S. Army photo by Staff Sgt. Catessa Palone</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/19.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 19" title="160322-M-QB247-386 - 1st Dental Battalion completes long awaited ADAL-X">
+                    <span class="spec-photo-credit"><bdi>Cpl. Carson Gramley</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/20.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 20" title="Dental outreach">
+                    <span class="spec-photo-credit"><bdi>Enockbrodie91</bdi> · CC BY-SA 4.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/21.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 21" title="Dental practitioners conduct dental exams during Continuing Promise 2015. (17788657538)">
+                    <span class="spec-photo-credit"><bdi>Official U.S. Navy Page from United States of America</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/22.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 22" title="US Navy 110503-N-NY820-309 A dental patient waits his turn for Lt. Cmdr. Michael Rudman during a Continuing Promise 2011 dental community service p">
+                    <span class="spec-photo-credit"><bdi>U.S. Navy photo by Mass Communication Specialist 2nd Class Eric C. Tretter</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/23.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 23" title="Tooth Extraction in Action- The 86th Dental Squadron (9478735)">
+                    <span class="spec-photo-credit"><bdi>U.S. Air Force photo by Airman Paden Henry</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/24.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 24" title="Dentist adjusting braces to patient">
+                    <span class="spec-photo-credit"><bdi>Shixart1985</bdi> · CC BY 2.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/25.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 25" title="A Navy dentist exames a patient at sea">
+                    <span class="spec-photo-credit"><bdi>Official U.S. Navy Page</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/dentistry/26.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة طب الأسنان رقم 26" title="257th Medical Detachment dentist treats a Vietnamese patient during Operation Lam Son II">
+                    <span class="spec-photo-credit"><bdi>SSG Howard C. Breedlove</bdi> · Public domain</span>
+                </li>
+                
+            </ul>
+        </div>
+        
+        
+        
+        
+        <div class="spec-gallery" data-dept="7" hidden>
+            <div class="spec-gallery-head">
+                <h3>علم النفس بالصور</h3>
+                <a href="/elfiki-Hospital-/ar/credits/#psychology" class="spec-gallery-credits">حقوق الصور</a>
+            </div>
+            <ul class="spec-gallery-strip" tabindex="0" aria-label="علم النفس بالصور">
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/psychology/01.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة علم النفس رقم 1" title="A session with a psychotherapist (751707089)">
+                    <span class="spec-photo-credit"><bdi>Mike Renlund</bdi> · CC BY 2.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/psychology/02.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة علم النفس رقم 2" title="Photograph of Counseling Session with Corpsmen - DPLA - 5b014ce67e6979b14df1ed341396a160">
+                    <span class="spec-photo-credit"><bdi>Department of Agriculture. Forest Service. Region 9 (Eastern Region). 1965</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/psychology/03.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة علم النفس رقم 3" title="Draft dodgers being counseled 1967">
+                    <span class="spec-photo-credit"><bdi>Laura Jones</bdi> · CC BY-SA 3.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/psychology/04.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة علم النفس رقم 4" title="Michele Linger, left, Sexual Assault Response Coordinator (SARC), lends an ear to a Joint Task Force Guantanamo service member, during a counseling session, at Guantanamo Bay, Cuba, Mar. 25, 2010 100325-A-TE473-002">
+                    <span class="spec-photo-credit"><bdi>Army Spc. Juanita Philip</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/psychology/05.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة علم النفس رقم 5" title="Counselling">
+                    <span class="spec-photo-credit"><bdi>Aubry Arihona</bdi> · CC BY-SA 4.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/psychology/06.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة علم النفس رقم 6" title="Psychologist at work">
+                    <span class="spec-photo-credit"><bdi>Healme24</bdi> · CC0</span>
+                </li>
+                
+            </ul>
+        </div>
+        
+        
+        
+        
+        <div class="spec-gallery" data-dept="8" hidden>
+            <div class="spec-gallery-head">
+                <h3>أمراض القلب بالصور</h3>
+                <a href="/elfiki-Hospital-/ar/credits/#cardiology" class="spec-gallery-credits">حقوق الصور</a>
+            </div>
+            <ul class="spec-gallery-strip" tabindex="0" aria-label="أمراض القلب بالصور">
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/01.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 1" title="Heart monitor, 1965 (51652725634)">
+                    <span class="spec-photo-credit"><bdi>Seattle Municipal Archives from Seattle, WA</bdi> · CC BY 2.0</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/02.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 2" title="Veloergometria">
+                    <span class="spec-photo-credit"><bdi>Karlarndthans 17:23, 6. Jun. 2010 (CEST)</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/03.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 3" title="US Navy 060829-N-1577S-056 Aloha Medical Mission volunteer Patti Aylward embarked with the Medical Treatment Facility aboard the Military Sealift Command hospital ship USNS Mercy (T-AH 19), administers an EKG on a patient">
+                    <span class="spec-photo-credit"><bdi>U.S. Navy photo by Mass Communication Specialist 2nd Class Timothy F. Sosa</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/04.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 4" title="Cardiopulmonary clinic provides best patient care 150515-F-MI136-037">
+                    <span class="spec-photo-credit"><bdi>Airman 1st Class Rachel Loftis</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/05.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 5" title="Reserve Citizen Airmen bolster readiness through LAMAT 25 (8978308)">
+                    <span class="spec-photo-credit"><bdi>U.S. Air Force photo by Maj. Stephani Schafer</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/06.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 6" title="1st Battalion, 12th Cavalry Regiment, conducts a medical training exercise alongside NATO Partners (9574543)">
+                    <span class="spec-photo-credit"><bdi>U.S. Army photo by Pfc. Andre Gremillion Jr</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/07.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 7" title="110516-F-CF975-115 (5750909514)">
+                    <span class="spec-photo-credit"><bdi>U.S. Department of Defense Current Photos</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/08.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 8" title="US Navy 110727-N-YR391-008 Hospitalman Edwin Torres instructs Jurgen Comberg, a college preparatory medical arts magnet high school student attendi">
+                    <span class="spec-photo-credit"><bdi>U.S. Navy photo by Mass Communication Specialist 2nd Class Gary Granger Jr.</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/09.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 9" title="Hospital inspection and patient interaction during medical equipment handover, 2026-06-26">
+                    <span class="spec-photo-credit"><bdi>Press Information Department</bdi> · Public domain</span>
+                </li>
+                
+                <li class="spec-photo">
+                    <img src="/elfiki-Hospital-/static/img/gallery/cardiology/10.jpg" width="240" height="180"
+                         loading="lazy" decoding="async"
+                         alt="صورة أمراض القلب رقم 10" title="IRhythm ZIO® XT Patch">
+                    <span class="spec-photo-credit"><bdi>KamenG</bdi> · CC BY-SA 4.0</span>
+                </li>
+                
+            </ul>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+    </div>
+</section>
+
+
+<!-- Authentic Outpatient Clinical Journey paired with real consultation room photo -->
+<section class="home-section journey-section">
+    <div class="section-shell split-feature">
+        <div class="split-copy" data-reveal>
+            <h2>خطوات حجز الموعد</h2>
+            <p class="section-copy">حجز إلكتروني مباشر مع تحقق فوري من الأوقات المتاحة دون انتظار.</p>
+
+            <ol class="journey-steps">
+                <li>
+                    <span class="step-num num" aria-hidden="true">1</span>
+                    <div>
+                        <h3>اختر العيادة والطبيب</h3>
+                        <p>تصفح الأطباء المتاحين في طب الأسنان، القلب، الجلدية، العظام، وعلم النفس.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-num num" aria-hidden="true">2</span>
+                    <div>
+                        <h3>حدّد الموعد المناسب</h3>
+                        <p>استعرض الأيام المتاحة حتى 90 يوماً مقدماً مع عرض فوري للأوقات الشاغرة كل 30 دقيقة.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-num num" aria-hidden="true">3</span>
+                    <div>
+                        <h3>تأكيد فوري في الجدول</h3>
+                        <p>يُسجّل موعدك مباشرة في نظام المستشفى مع حماية تلقائية تمنع تضارب المواعيد.</p>
+                    </div>
+                </li>
+            </ol>
+
+            <a href="/elfiki-Hospital-/ar/appointment/" class="btn btn-primary btn-signature">
+                <span>احجز موعداً الآن</span>
+                <span class="btn-well" aria-hidden="true">
+                    <svg class="dir-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </span>
+            </a>
+        </div>
+
+        <div class="split-media" data-reveal>
+            <img src="/elfiki-Hospital-/static/img/doctor-consult.jpg"
+                 alt="حجز موعد"
+                 width="960"
+                 height="720"
+                 decoding="async"
+                 loading="lazy">
+            <span class="media-caption">العيادات الخارجية التخصصية، شقراء</span>
+        </div>
+    </div>
+</section>
+
+<!-- Inpatient Family Visits paired with real hospital inpatient suite photo -->
+<section class="home-section sanctuary-section">
+    <div class="section-shell split-feature split-reverse">
+        <div class="split-media" data-reveal>
+            <img src="/elfiki-Hospital-/static/img/hospital-ward.jpg"
+                 alt="حجز زيارة"
+                 width="960"
+                 height="720"
+                 decoding="async"
+                 loading="lazy">
+            <span class="media-caption">أجنحة التنويم والعناية الفندقية</span>
+        </div>
+
+        <div class="split-copy" data-reveal>
+            <h2>زيارة المرضى المنوّمين</h2>
+            <p class="section-copy">ابحث بخصوصية باسم المريض الكامل أو رقم الغرفة واحجز فترة زيارة هادئة ومنظّمة مدتها 30 دقيقة.</p>
+            <p class="sanctuary-hours num">أوقات الزيارة: 10:00 ص إلى 1:00 م و 4:00 م إلى 8:00 م</p>
+            <a href="/elfiki-Hospital-/ar/visit/" class="btn btn-gold btn-signature">
+                <span>حجز موعد زيارة</span>
+                <span class="btn-well" aria-hidden="true">
+                    <svg class="dir-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Clinic & Visiting Hours Ledger + Quiet Utility Strip -->
+<section class="home-section schedule-section">
+    <div class="section-shell">
+        <div class="section-intro" data-reveal>
+            <h2>أوقات العيادات والزيارة</h2>
+        </div>
+
+        <div class="schedule-ledger" data-reveal>
+            <article class="ledger-col">
+                <h3>العيادات الخارجية</h3>
+                <p class="ledger-time num">الأحد إلى الخميس</p>
+                <p class="ledger-range num">8:00 ص إلى 2:00 م</p>
+                <p class="ledger-detail">استشارات تخصصية كل 30 دقيقة، متاحة للحجز حتى 90 يوماً مقدماً. تغلق الجمعة والسبت.</p>
+            </article>
+
+            <article class="ledger-col">
+                <h3>زيارة المرضى المنوّمين</h3>
+                <p class="ledger-time num">مفتوحة يومياً</p>
+                <p class="ledger-range num">10:00 ص إلى 1:00 م، و4:00 م إلى 8:00 م</p>
+                <p class="ledger-detail">زائران كحد أقصى في كل فترة للأجنحة المستقرة. زيارات العناية المركزة تُنسّق عبر الطاقم الطبي.</p>
+            </article>
+        </div>
+
+        <div class="utility-strip" data-reveal>
+            <a href="/elfiki-Hospital-/ar/settings/" class="utility-link">
+                <div class="utility-text">
+                    <h3>الإعدادات</h3>
+                    <p>حجم الخط ومقياس الواجهة والسطوع والقارئ الصوتي.</p>
+                </div>
+                <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+            </a>
+
+            <a href="/elfiki-Hospital-/ar/employees/" class="utility-link">
+                <div class="utility-text">
+                    <h3>الموظفون</h3>
+                    <p>دخول الأطباء والموارد البشرية والصيدلية والإدارة.</p>
+                </div>
+                <svg class="dir-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/elfiki-Hospital-/ar/" class="brand-link footer-wordmark">
+                    <span class="asclepius-wrap brand-asclepius brand-asclepius-sm" aria-hidden="true">
+    
+    <img class="logo-for-light" src="/elfiki-Hospital-/static/img/logo-asclepius.svg" alt="" width="24" height="52">
+    <img class="logo-for-dark" src="/elfiki-Hospital-/static/img/logo-asclepius-dark.svg" alt="" width="24" height="52">
+    
+</span>
+                    <span class="brand-text">
+                        <span class="brand-name">مستشفى الفكي</span>
+                        <span class="brand-sub">شقراء، المملكة العربية السعودية</span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="footer-contact">
+                
+                    <a href="tel:+966110000000" class="footer-contact-item">
+                        <span class="footer-label">الهاتف</span>
+                        <bdi dir="ltr" class="footer-value num bidi-ltr">+966 11 000 0000</bdi>
+                    </a>
+                
+                
+                    <a href="mailto:info@elfiki-hospital.sa" class="footer-contact-item">
+                        <span class="footer-label">البريد الإلكتروني</span>
+                        <bdi dir="ltr" class="footer-value bidi-ltr">info@elfiki-hospital.sa</bdi>
+                    </a>
+                
+            </div>
+
+            <nav class="footer-nav" aria-label="التنقل الرئيسي">
+                <a href="/elfiki-Hospital-/ar/appointment/">حجز موعد</a>
+                <a href="/elfiki-Hospital-/ar/visit/">حجز زيارة</a>
+                <a href="/elfiki-Hospital-/ar/settings/">الإعدادات</a>
+                <a href="/elfiki-Hospital-/ar/employees/">الموظفون</a>
+                <a href="/elfiki-Hospital-/ar/credits/">حقوق الصور</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

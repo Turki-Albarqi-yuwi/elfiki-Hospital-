@@ -1,0 +1,303 @@
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="csrf-token" content="gh-pages-demo-token">
+    <link id="siteFavicon" rel="icon" type="image/svg+xml"
+          href="/elfiki-Hospital-/static/img/favicon.svg"
+          data-light-href="/elfiki-Hospital-/static/img/favicon.svg"
+          data-dark-href="/elfiki-Hospital-/static/img/favicon-dark.svg">
+    <title>Book a Visit | Elfiki-hospital</title>
+
+    <!-- Prevent theme and display-preference FOUC before styles paint -->
+    <script>
+        (function () {
+            var p = {};
+            try { p = JSON.parse(localStorage.getItem("prefs")) || {}; } catch (e) {}
+            var html = document.documentElement;
+            var theme = p.theme === "dark" ? "dark" : "light";
+            html.dataset.theme = theme;
+            var meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.content = theme;
+            var fav = document.getElementById("siteFavicon");
+            if (fav) fav.href = theme === "dark" ? fav.dataset.darkHref : fav.dataset.lightHref;
+            if (p.textSize) html.style.fontSize = p.textSize + "%";
+            if (p.guiSize && p.guiSize !== 100) html.style.zoom = p.guiSize / 100;
+            if (p.brightness && p.brightness < 100) html.style.filter = "brightness(" + p.brightness + "%)";
+        })();
+    </script>
+
+    <!-- Matched bilingual foundry pairing: IBM Plex Sans (Latin) + IBM Plex Sans Arabic (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/elfiki-Hospital-/static/style.css?v=11">
+    <script>window.I18N = {"ai_on": "AI reader is on.", "booked": "Booked", "critical": "Critical", "error_loading": "Couldn\u0027t load. Please try again.", "full": "Full", "icu_only": "ICU: visits are arranged by the medical staff", "loading": "Loading\u2026", "next_month": "Next month", "no_slots": "No free times on this day.", "patient_in_room": "Patient in this room", "patient_not_found": "No admitted patient matches that name or room. Please check the spelling.", "phone_short": "The phone number must have at least 10 digits.", "pick_date": "Please choose a date in the calendar.", "pick_date_first": "Choose a date, then type the patient\u0027s name or room and press Find.", "pick_doctor_date": "Choose a doctor and a date to see the free times.", "pick_patient": "Please choose a patient.", "pick_patient_first": "Choose a patient to see the times.", "pick_time": "Please choose a time.", "prev_month": "Previous month", "room": "Room", "selected_date": "Selected date", "stable": "Stable", "summary_empty": "Not selected yet", "test_voice_text": "Hello, this is the Elfiki-hospital voice reader.", "visits_count": "visit(s) booked this day"};</script>
+    <script>window.DEMO_I18N = {"home": "Home", "nav_menu": "Menu", "nav_primary": "Primary navigation", "skip_to_content": "Skip to main content", "theme_toggle": "Switch color theme", "ai_reader": "Voice reader", "ai_reader_hint": "Reads the page aloud. Click any text to hear it.", "phone_label": "Phone", "email_label": "Email", "emergency_247": "24/7 Emergency", "caption_consult": "Outpatient consultation clinics, Shaqra", "caption_ward": "Private inpatient recovery suites", "brand_tagline": "Medical Center, Shaqra", "footer_rights": "Elfiki-hospital Medical Center, Shaqra", "visit_pass_title": "Visiting schedule", "visit_morning": "Morning window", "visit_evening": "Evening window", "visit_morning_time": "10:00 AM to 1:00 PM", "visit_evening_time": "4:00 PM to 8:00 PM", "phone_placeholder": "+966 5X XXX XXXX", "welcome": "Welcome to", "hero_headline": "Trusted medical care in Shaqra", "hero_sub": "Book an outpatient clinic with a board-certified specialist or coordinate a visit for an admitted patient in under a minute.", "hero_cta": "Book an appointment", "home_sub": "What would you like to do today?", "quick_book_title": "Quick appointment finder", "quick_book_btn": "View open slots", "quick_all_doctors": "Any available specialist", "clinics_heading": "Medical departments", "clinics_sub": "Five specialized outpatient clinics operating Sunday to Thursday with dedicated physicians.", "book_clinic": "View schedule", "physicians_count": "{n} specialists", "doctors_heading": "Our medical specialists", "doctors_sub": "Filter by specialty to pick your physician and jump directly to their available times.", "filter_all": "All specialties", "book_doctor": "Book appointment", "journey_heading": "How clinic booking works", "journey_sub": "Direct outpatient scheduling with real-time slot verification and zero waiting on hold.", "journey_s1_title": "Select clinic and physician", "journey_s1_desc": "Filter active specialists across Dentistry, Cardiology, Dermatology, Orthopedics, and Psychology.", "journey_s2_title": "Choose an open 30-minute slot", "journey_s2_desc": "Browse open dates up to 90 days ahead with live availability checked against the clinic roster.", "journey_s3_title": "Instant appointment confirmation", "journey_s3_desc": "Your booking is recorded directly in the hospital schedule with automatic protection against double-booking.", "visit_section_title": "Inpatient family visits", "visit_section_desc": "Look up an admitted loved one privately by exact full name or room number and reserve a 30-minute visiting window.", "visit_cta": "Schedule a visit", "hours_heading": "Clinic and visiting hours", "outpatient_hours_title": "Outpatient clinics", "outpatient_hours_days": "Sunday to Thursday", "outpatient_hours_time": "8:00 AM to 2:00 PM", "outpatient_hours_detail": "30-minute specialist consultations, open for booking up to 90 days ahead. Closed Friday and Saturday.", "inpatient_hours_title": "Inpatient visiting", "inpatient_hours_days": "Open every day", "inpatient_hours_time": "10:00 AM to 1:00 PM, 4:00 PM to 8:00 PM", "inpatient_hours_detail": "Up to 2 visitors per slot for stable wards. Intensive care visits are arranged directly with medical staff.", "quick_access_heading": "Accessibility and staff", "appt_title": "Book an Appointment", "appt_desc": "See one of our specialists.", "visit_title": "Book a Visit", "visit_desc": "Visit an admitted patient.", "settings_title": "Settings", "settings_desc": "Text size, display scale, brightness, and voice reader.", "employees_title": "Employees", "employees_desc": "Sign in for physician schedules, HR, and pharmacy operations.", "summary_title": "Appointment pass", "summary_patient": "Patient", "summary_clinic": "Department", "summary_doctor": "Physician", "summary_date": "Date", "summary_time": "Time", "summary_empty": "Not selected yet", "step_patient": "Patient details", "step_clinic": "Department and physician", "step_schedule": "Date and time slot", "step_visitor": "Visitor details", "step_find_patient": "Locate admitted patient", "login_sub": "Sign in with your hospital employee ID to access clinical schedules and hospital operations.", "phone": "Phone number", "phone_hint": "At least 10 digits", "date": "Date", "time": "Time", "choose": "-- Choose --", "loading": "Loading…", "error_loading": "Couldn't load. Please try again.", "patient_name": "Patient name", "specialty": "Specialty", "choose_specialty": "-- Choose a specialty --", "doctor": "Doctor", "choose_doctor": "-- Choose a doctor --", "appt_hours": "Appointments: Sunday to Thursday, 8:00 AM to 2:00 PM, every 30 minutes", "pick_doctor_date": "Choose a doctor and a date to see the free times.", "no_slots": "No free times on this day.", "booked": "Booked", "book_appt_btn": "Book Appointment", "pick_date": "Please choose a date in the calendar.", "pick_time": "Please choose a time.", "visitor_name": "Visitor name", "visiting_hours": "Visiting hours: 10:00 AM to 1:00 PM and 4:00 PM to 8:00 PM", "visit_date": "Visit date", "patient_room": "Patient and room", "pick_date_first": "Choose a date, then type the patient's name or room and press Find.", "pick_patient_first": "Choose a patient to see the times.", "visits_count": "visit(s) booked this day", "icu_only": "ICU: visits are arranged by the medical staff", "stable": "Stable", "critical": "Critical", "room": "Room", "visit_time": "Visit time", "full": "Full", "book_visit_btn": "Book Visit", "pick_patient": "Please choose a patient.", "timeline_legend": "Each dot is a visit already booked that day.", "settings_sub": "These settings are saved on this device and apply to every page.", "text_size": "Text size", "gui_size": "Interface size", "ai_volume": "AI voice volume", "brightness": "Brightness", "test_voice": "Test voice", "test_voice_text": "Hello, this is the Elfiki-hospital voice reader.", "reset": "Reset", "saved_auto": "Changes are saved automatically.", "staff_login": "Staff login", "emp_id": "Employee ID", "password": "Password", "login_btn": "Log in", "welcome_user": "Welcome, {name}", "logout": "Log out", "role_CEO": "CEO", "role_HR": "HR", "role_PHARMACIST": "Pharmacist", "role_DOCTOR": "Doctor", "role_STAFF": "Staff", "my_patients": "My patients", "all_patients": "Doctors' patients", "employees_tab": "Employees", "pharmacy_tab": "Pharmacy", "log_tab": "Activity log", "appointments": "Appointments", "admitted": "Admitted patients under treatment", "col_id": "ID", "col_patient": "Patient", "col_phone": "Phone", "col_date": "Date", "col_time": "Time", "col_doctor": "Doctor", "col_specialty": "Specialty", "col_room": "Room", "col_type": "Condition", "col_since": "Treatment start", "col_name": "Name", "col_job": "Job title", "col_dept": "Department", "col_role": "Role", "col_action": "Action", "col_med": "Medication", "col_qty": "Quantity", "col_pharmacy": "Pharmacy", "col_when": "Date / time", "col_event": "Event", "col_who": "Who", "col_details": "Details", "col_ip": "IP address", "col_total": "Total", "col_status": "Status", "upcoming": "Upcoming", "past": "Past", "no_rows": "Nothing to show.", "hire_title": "Hire a new employee", "hire_btn": "Hire", "hire_type": "Type", "type_DOCTOR": "Doctor", "type_MEDICAL": "Other medical staff (nurse…)", "type_PHARMACIST": "Pharmacist", "type_HR": "HR", "type_STAFF": "Other non-medical staff", "job_title_spec": "Job title / specialty", "kick": "Kick", "confirm_kick": "Remove {name} from the hospital?", "you": "(you)", "protected": "Protected", "prescriptions": "Patient prescriptions (medications given)", "stock_title": "Medication availability", "pharmacy_stock": "pharmacy stock", "st_in": "In stock", "st_low": "Low stock", "st_wh": "Only in another warehouse", "st_out": "Out of stock", "staff_no_access": "Your account doesn't have a dashboard. Please contact HR.", "ev_LOGIN": "Login", "ev_LOGIN_FAILED": "Failed login", "ev_LOGOUT": "Logout", "ev_APPOINTMENT": "Appointment booked", "ev_VISIT": "Visit booked", "ev_HIRE": "Hired", "ev_KICK": "Kicked", "fill_all": "Please fill in all the fields.", "phone_short": "The phone number must have at least 10 digits.", "past_date": "Please choose today or a future date.", "bad_time": "Please choose one of the available times.", "doctor_mismatch": "That doctor doesn't work in the selected specialty.", "slot_taken": "That doctor already has an appointment at this date and time. Please pick another time.", "appt_ok": "Appointment booked successfully", "visit_ok": "Visit booked successfully. It is waiting for approval by the medical staff.", "visit_dup": "You already have a visit booked with this patient at that time.", "visit_full": "This time is full for this patient (maximum 2 visitors). Please pick another time.", "critical_visit": "Visits to critical patients must be approved by the medical staff.", "db_error": "Database error: {msg}", "login_failed": "Wrong employee ID or password.", "login_required": "Please log in first.", "no_permission": "You don't have permission to do that.", "logged_out": "You have logged out.", "hire_fields": "Name, type, job title and department are required.", "hired": "{name} was hired. Employee ID: {id}, password: {pw}", "kicked": "{name} was removed.", "cant_kick_ceo": "The CEO can't be removed.", "cant_kick_self": "You can't remove yourself.", "not_found": "Employee not found.", "db_down_title": "Can't reach the database", "db_check": "Check that:", "db_c1": "MySQL is running.", "db_c2": "You ran sql/schema_eer.sql and then sql/website_addon.sql.", "db_c3": "DB_USER and DB_PASSWORD at the top of app.py are correct.", "prev_month": "Previous month", "next_month": "Next month", "selected_date": "Selected date", "ai_on": "AI reader is on.", "patient_query": "Patient's full name or room", "patient_query_hint": "For privacy, type the patient's exact full name or room (for example Ward A-12).", "find_btn": "Find", "patient_not_found": "No admitted patient matches that name or room. Please check the spelling.", "patient_in_room": "Patient in this room", "too_far": "Bookings are open up to {days} days ahead.", "clinic_closed": "The clinics are closed on Friday and Saturday. Please choose Sunday to Thursday.", "csrf_failed": "Your session expired. Please try again.", "too_many_logins": "Too many wrong passwords. Please wait {minutes} minutes and try again.", "pw_title": "Change password", "pw_current": "Current password", "pw_new": "New password", "pw_confirm": "Repeat the new password", "pw_hint": "At least {n} characters, and not pass123.", "pw_btn": "Change password", "pw_wrong_current": "Your current password is wrong.", "pw_too_short": "The new password must have at least {n} characters.", "pw_mismatch": "The two new passwords don't match.", "pw_same": "Choose a new password that is different from your current one and from pass123.", "pw_changed": "Your password was changed.", "pw_default_warning": "You are still using the default password (pass123). Please change it:", "ev_PASSWORD": "Password changed", "kick_appts": "Their upcoming appointments: {same} moved to another doctor at the same time, {moved} moved to the next free time, {hold} on hold until a doctor is free.", "on_hold": "On hold", "on_hold_hint": "Waiting for a free doctor in this specialty. It is booked automatically.", "ev_REBOOKED": "Rebooked from hold", "col_action_doc": "Action", "admit": "Admit", "admit_as": "Admit as", "room_ward": "Ward", "room_icu": "ICU bed", "room_label": "Ward (stable) or ICU bed (critical)", "admit_btn": "Admit patient", "admitted_tag": "Admitted", "discharge": "Discharge", "confirm_discharge": "Discharge {name}? The treatment ends and the patient leaves the hospital.", "admit_fields": "Choose stable or critical and type the ward or ICU bed.", "room_too_long": "The ward or bed name is too long.", "already_admitted": "{name} is already admitted.", "bed_taken": "ICU bed {room} is already taken. Please choose another bed.", "admitted_ok": "{name} was admitted ({room}).", "discharged_ok": "{name} was discharged and can go home.", "ev_ADMIT": "Admitted", "ev_DISCHARGE": "Discharged", "gallery_heading": "{specialty} care in pictures", "gallery_alt": "{specialty} photo {n}", "photo_credits": "Photo credits", "credits_title": "Photo credits", "credits_intro": "The photos on the home page are free-licence pictures (public domain, CC0, CC BY or CC BY-SA). Thank you to every photographer.", "col_photo": "Photo", "col_title": "Title", "col_author": "Photographer", "col_license": "Licence", "col_source": "Source", "view_source": "View original"};window.DEMO_DB_AR = {"Elfiki-hospital": "مستشفى الفكي", "Shaqra, Saudi Arabia": "شقراء، المملكة العربية السعودية", "Riyadh, Saudi Arabia": "شقراء، المملكة العربية السعودية", "Administration": "الإدارة", "Emergency": "الطوارئ", "Pharmacy": "الصيدلية", "Intensive Care": "العناية المركزة", "Outpatients": "العيادات الخارجية", "Dentistry": "طب الأسنان", "Psychology": "علم النفس", "Cardiology": "أمراض القلب", "Dermatology": "الأمراض الجلدية", "Orthopedics": "جراحة العظام", "Dentist": "طبيب أسنان", "Psychologist": "أخصائي نفسي", "Cardiologist": "طبيب قلب", "Dermatologist": "طبيب جلدية", "Orthopedic Surgeon": "جراح عظام", "Emergency Medicine": "طب الطوارئ", "Critical Care": "العناية الحرجة", "Family Medicine": "طب الأسرة", "Nursing": "التمريض", "Pharmacist": "صيدلي", "HR Manager": "مدير الموارد البشرية", "Chief Executive Officer": "الرئيس التنفيذي", "Hospital Director": "مدير المستشفى"};</script>
+    <script src="/elfiki-Hospital-/static/demo-engine.js?v=1" defer></script>
+    <script src="/elfiki-Hospital-/static/app.js?v=11" defer></script>
+</head>
+<body class="">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Tier 1: Clinical Utility Ribbon -->
+    <div class="utility-bar topbar">
+        <div class="utility-inner">
+            <div class="utility-info">
+                
+                <span class="utility-location">Shaqra, Saudi Arabia</span>
+                
+            </div>
+
+            <div class="topbar-controls">
+                <button type="button" id="themeToggle" class="icon-btn"
+                        aria-label="Switch color theme" title="Switch color theme">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.5"/>
+                        <path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+                    </svg>
+                </button>
+
+                <label class="ai-switch" title="Reads the page aloud. Click any text to hear it.">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9v6h4l5 4V5L8 9z"/>
+                        <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/>
+                    </svg>
+                    <span class="ai-label">Voice reader</span>
+                    <input type="checkbox" id="aiToggle" role="switch">
+                    <span class="track" aria-hidden="true"></span>
+                </label>
+
+                <a class="lang-btn"
+                   href="/elfiki-Hospital-/ar/visit/"
+                   lang="ar">
+                    العربية
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tier 2: Main Sticky Clinical Navbar -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="/elfiki-Hospital-/" class="brand-link">
+                <span class="asclepius-wrap brand-asclepius" aria-hidden="true">
+    
+    <img class="logo-for-light" src="/elfiki-Hospital-/static/img/logo-asclepius.svg" alt="" width="24" height="52">
+    <img class="logo-for-dark" src="/elfiki-Hospital-/static/img/logo-asclepius-dark.svg" alt="" width="24" height="52">
+    
+</span>
+                <span class="brand-text">
+                    <span class="brand-name">Elfiki-hospital</span>
+                    <span class="brand-sub">Medical Center, Shaqra</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary navigation">
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        popovertarget="site-menu"
+                        popovertargetaction="toggle"
+                        aria-controls="site-menu"
+                        aria-label="Menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <span class="menu-toggle-label">Menu</span>
+                </button>
+
+                <ul id="site-menu" class="site-menu">
+                    <li>
+                        <a href="/elfiki-Hospital-/" >
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/appointment/" >
+                            Book an Appointment
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/visit/" aria-current="page">
+                            Book a Visit
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/employees/" >
+                            Employees
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/settings/" >
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            
+            <a href="/elfiki-Hospital-/appointment/" class="btn btn-nav nav-cta">
+                <span>Book an appointment</span>
+                <span class="btn-well btn-well-sm" aria-hidden="true">
+                    <svg class="dir-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </span>
+            </a>
+            
+        </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+        
+            
+        
+
+        
+<div class="page-shell">
+    <header class="page-head">
+        <h1>Book a Visit</h1>
+        <p class="page-lead">Visiting hours: 10:00 AM to 1:00 PM and 4:00 PM to 8:00 PM</p>
+    </header>
+
+    <div class="booking-layout">
+        <div class="booking-main surface-panel">
+            <form method="POST" action="/elfiki-Hospital-/visit/" id="visitForm">
+                <input type="hidden" name="csrf_token" value="gh-pages-demo-token">
+
+                <fieldset class="form-group">
+                    <legend>Visitor details</legend>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="visitor_name">Visitor name</label>
+                            <input type="text" id="visitor_name" name="visitor_name" autocomplete="name" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="phone">Phone number</label>
+                            <span class="hint" id="visit-phone-hint">At least 10 digits</span>
+                            <input type="tel" id="phone" name="phone" required data-min-digits="10"
+                                   placeholder="+966 5X XXX XXXX"
+                                   autocomplete="tel" aria-describedby="visit-phone-hint" dir="ltr">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-group">
+                    <legend>Locate admitted patient</legend>
+                    <div class="visit-lookup-grid">
+                        <div class="calendar-col">
+                            <label>Visit date</label>
+                            <div class="calendar" data-calendar-for="date" data-max-days="30"></div>
+                            <input type="hidden" id="date" name="date">
+                        </div>
+
+                        <div class="lookup-col">
+                            <label for="patient_query">Patient&#39;s full name or room</label>
+                            <span class="hint" id="patient-query-hint">For privacy, type the patient&#39;s exact full name or room (for example Ward A-12).</span>
+                            <div class="search-row">
+                                <input type="text" id="patient_query" autocomplete="off" maxlength="120"
+                                       aria-describedby="patient-query-hint">
+                                <button type="button" class="btn btn-primary" id="findPatient">Find</button>
+                            </div>
+                            <div class="patient-grid" id="visitPatients"><p class="hint">Choose a date, then type the patient&#39;s name or room and press Find.</p></div>
+                            <p class="hint">Each dot is a visit already booked that day.</p>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-group">
+                    <legend>Visit time</legend>
+                    <div class="slots" id="visitSlots"><p class="hint">Choose a patient to see the times.</p></div>
+                </fieldset>
+
+                <p class="form-error" id="formError" role="alert" hidden></p>
+                <div class="form-submit-bar">
+                    <button type="submit" class="btn btn-primary btn-lg">Book Visit</button>
+                </div>
+            </form>
+        </div>
+
+        <aside class="booking-aside">
+            <div class="appointment-pass">
+                <div class="pass-header">
+                    <span class="asclepius-wrap brand-asclepius-xs" aria-hidden="true">
+                        <img src="/elfiki-Hospital-/static/img/logo-asclepius-dark.svg" alt="" width="18" height="38">
+                    </span>
+                    <div>
+                        <h2>Visiting schedule</h2>
+                        <span class="pass-hospital">Open every day</span>
+                    </div>
+                </div>
+                <div class="pass-body">
+                    <dl class="summary-list">
+                        <div class="summary-row">
+                            <dt>Morning window</dt>
+                            <dd class="num is-updated">10:00 AM to 1:00 PM</dd>
+                        </div>
+                        <div class="summary-row">
+                            <dt>Evening window</dt>
+                            <dd class="num is-updated">4:00 PM to 8:00 PM</dd>
+                        </div>
+                    </dl>
+                    <p class="summary-note">Up to 2 visitors per slot for stable wards. Intensive care visits are arranged directly with medical staff.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/elfiki-Hospital-/" class="brand-link footer-wordmark">
+                    <span class="asclepius-wrap brand-asclepius brand-asclepius-sm" aria-hidden="true">
+    
+    <img class="logo-for-light" src="/elfiki-Hospital-/static/img/logo-asclepius.svg" alt="" width="24" height="52">
+    <img class="logo-for-dark" src="/elfiki-Hospital-/static/img/logo-asclepius-dark.svg" alt="" width="24" height="52">
+    
+</span>
+                    <span class="brand-text">
+                        <span class="brand-name">Elfiki-hospital</span>
+                        <span class="brand-sub">Shaqra, Saudi Arabia</span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="footer-contact">
+                
+                    <a href="tel:+966110000000" class="footer-contact-item">
+                        <span class="footer-label">Phone</span>
+                        <bdi dir="ltr" class="footer-value num bidi-ltr">+966 11 000 0000</bdi>
+                    </a>
+                
+                
+                    <a href="mailto:info@elfiki-hospital.sa" class="footer-contact-item">
+                        <span class="footer-label">Email</span>
+                        <bdi dir="ltr" class="footer-value bidi-ltr">info@elfiki-hospital.sa</bdi>
+                    </a>
+                
+            </div>
+
+            <nav class="footer-nav" aria-label="Primary navigation">
+                <a href="/elfiki-Hospital-/appointment/">Book an Appointment</a>
+                <a href="/elfiki-Hospital-/visit/">Book a Visit</a>
+                <a href="/elfiki-Hospital-/settings/">Settings</a>
+                <a href="/elfiki-Hospital-/employees/">Employees</a>
+                <a href="/elfiki-Hospital-/credits/">Photo credits</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

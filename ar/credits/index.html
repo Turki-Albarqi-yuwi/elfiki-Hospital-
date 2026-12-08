@@ -1,0 +1,1077 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="csrf-token" content="gh-pages-demo-token">
+    <link id="siteFavicon" rel="icon" type="image/svg+xml"
+          href="/elfiki-Hospital-/static/img/favicon.svg"
+          data-light-href="/elfiki-Hospital-/static/img/favicon.svg"
+          data-dark-href="/elfiki-Hospital-/static/img/favicon-dark.svg">
+    <title>حقوق الصور | مستشفى الفكي</title>
+
+    <!-- Prevent theme and display-preference FOUC before styles paint -->
+    <script>
+        (function () {
+            var p = {};
+            try { p = JSON.parse(localStorage.getItem("prefs")) || {}; } catch (e) {}
+            var html = document.documentElement;
+            var theme = p.theme === "dark" ? "dark" : "light";
+            html.dataset.theme = theme;
+            var meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.content = theme;
+            var fav = document.getElementById("siteFavicon");
+            if (fav) fav.href = theme === "dark" ? fav.dataset.darkHref : fav.dataset.lightHref;
+            if (p.textSize) html.style.fontSize = p.textSize + "%";
+            if (p.guiSize && p.guiSize !== 100) html.style.zoom = p.guiSize / 100;
+            if (p.brightness && p.brightness < 100) html.style.filter = "brightness(" + p.brightness + "%)";
+        })();
+    </script>
+
+    <!-- Matched bilingual foundry pairing: IBM Plex Sans (Latin) + IBM Plex Sans Arabic (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/elfiki-Hospital-/static/style.css?v=11">
+    <script>window.I18N = {"ai_on": "\u062a\u0645 \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0642\u0627\u0631\u0626 \u0627\u0644\u0635\u0648\u062a\u064a.", "booked": "\u0645\u062d\u062c\u0648\u0632", "critical": "\u062d\u0631\u062c", "error_loading": "\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644. \u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.", "full": "\u0645\u0645\u062a\u0644\u0626", "icu_only": "\u0627\u0644\u0639\u0646\u0627\u064a\u0629 \u0627\u0644\u0645\u0631\u0643\u0632\u0629: \u064a\u0631\u062a\u0651\u0628 \u0627\u0644\u0637\u0627\u0642\u0645 \u0627\u0644\u0637\u0628\u064a \u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a", "loading": "\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u062d\u0645\u064a\u0644\u2026", "next_month": "\u0627\u0644\u0634\u0647\u0631 \u0627\u0644\u062a\u0627\u0644\u064a", "no_slots": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0623\u0648\u0642\u0627\u062a \u0645\u062a\u0627\u062d\u0629 \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u064a\u0648\u0645.", "patient_in_room": "\u0627\u0644\u0645\u0631\u064a\u0636 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u063a\u0631\u0641\u0629", "patient_not_found": "\u0644\u0627 \u064a\u0648\u062c\u062f \u0645\u0631\u064a\u0636 \u0645\u0646\u0648\u064e\u0651\u0645 \u0628\u0647\u0630\u0627 \u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0631\u0642\u0645 \u0627\u0644\u063a\u0631\u0641\u0629. \u064a\u0631\u062c\u0649 \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628\u0629.", "phone_short": "\u064a\u062c\u0628 \u0623\u0646 \u064a\u062d\u062a\u0648\u064a \u0631\u0642\u0645 \u0627\u0644\u0647\u0627\u062a\u0641 \u0639\u0644\u0649 10 \u0623\u0631\u0642\u0627\u0645 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.", "pick_date": "\u064a\u0631\u062c\u0649 \u0627\u062e\u062a\u064a\u0627\u0631 \u062a\u0627\u0631\u064a\u062e \u0645\u0646 \u0627\u0644\u062a\u0642\u0648\u064a\u0645.", "pick_date_first": "\u0627\u062e\u062a\u0631 \u062a\u0627\u0631\u064a\u062e\u0627\u064b\u060c \u062b\u0645 \u0627\u0643\u062a\u0628 \u0627\u0633\u0645 \u0627\u0644\u0645\u0631\u064a\u0636 \u0623\u0648 \u0631\u0642\u0645 \u063a\u0631\u0641\u062a\u0647 \u0648\u0627\u0636\u063a\u0637 \u0628\u062d\u062b.", "pick_doctor_date": "\u0627\u062e\u062a\u0631 \u0627\u0644\u0637\u0628\u064a\u0628 \u0648\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0644\u0639\u0631\u0636 \u0627\u0644\u0623\u0648\u0642\u0627\u062a \u0627\u0644\u0645\u062a\u0627\u062d\u0629.", "pick_patient": "\u064a\u0631\u062c\u0649 \u0627\u062e\u062a\u064a\u0627\u0631 \u0627\u0644\u0645\u0631\u064a\u0636.", "pick_patient_first": "\u0627\u062e\u062a\u0631 \u0645\u0631\u064a\u0636\u0627\u064b \u0644\u0639\u0631\u0636 \u0627\u0644\u0623\u0648\u0642\u0627\u062a.", "pick_time": "\u064a\u0631\u062c\u0649 \u0627\u062e\u062a\u064a\u0627\u0631 \u0627\u0644\u0648\u0642\u062a.", "prev_month": "\u0627\u0644\u0634\u0647\u0631 \u0627\u0644\u0633\u0627\u0628\u0642", "room": "\u0627\u0644\u063a\u0631\u0641\u0629", "selected_date": "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0645\u062e\u062a\u0627\u0631", "stable": "\u0645\u0633\u062a\u0642\u0631", "summary_empty": "\u0644\u0645 \u064a\u064f\u062e\u062a\u0631 \u0628\u0639\u062f", "test_voice_text": "\u0645\u0631\u062d\u0628\u0627\u064b\u060c \u0647\u0630\u0627 \u0647\u0648 \u0627\u0644\u0642\u0627\u0631\u0626 \u0627\u0644\u0635\u0648\u062a\u064a \u0644\u0645\u0633\u062a\u0634\u0641\u0649 \u0627\u0644\u0641\u0643\u064a.", "visits_count": "\u0632\u064a\u0627\u0631\u0629 \u0645\u062d\u062c\u0648\u0632\u0629 \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u064a\u0648\u0645"};</script>
+    <script>window.DEMO_I18N = {"home": "الرئيسية", "nav_menu": "القائمة", "nav_primary": "التنقل الرئيسي", "skip_to_content": "انتقل إلى المحتوى الرئيسي", "theme_toggle": "تبديل المظهر", "ai_reader": "القارئ الصوتي", "ai_reader_hint": "يقرأ الصفحة بصوت عالٍ. اضغط على أي نص لسماعه.", "phone_label": "الهاتف", "email_label": "البريد الإلكتروني", "emergency_247": "الطوارئ 24/7", "caption_consult": "العيادات الخارجية التخصصية، شقراء", "caption_ward": "أجنحة التنويم والعناية الفندقية", "brand_tagline": "المركز الطبي، شقراء", "footer_rights": "مستشفى الفكي الطبي، شقراء", "visit_pass_title": "أوقات الزيارة", "visit_morning": "الفترة الصباحية", "visit_evening": "الفترة المسائية", "visit_morning_time": "10:00 ص إلى 1:00 م", "visit_evening_time": "4:00 م إلى 8:00 م", "phone_placeholder": "+966 5X XXX XXXX", "welcome": "مرحباً بكم في", "hero_headline": "رعاية طبية موثوقة في شقراء", "hero_sub": "احجز موعدك في العيادات التخصصية مع نخبة الأطباء أو نسّق زيارة لمريض منوّم في أقل من دقيقة.", "hero_cta": "احجز موعداً الآن", "home_sub": "ماذا تريد أن تفعل اليوم؟", "quick_book_title": "البحث السريع عن موعد", "quick_book_btn": "عرض الأوقات المتاحة", "quick_all_doctors": "أي طبيب متاح", "clinics_heading": "العيادات والأقسام الطبية", "clinics_sub": "خمس عيادات تخصصية تعمل من الأحد إلى الخميس بطاقم طبي متكامل.", "book_clinic": "عرض الجدول", "physicians_count": "{n} أطباء مختصون", "doctors_heading": "نخبة الأطباء المختصين", "doctors_sub": "اختر التخصص لاستعراض الأطباء والانتقال مباشرة إلى مواعيدهم المتاحة.", "filter_all": "جميع التخصصات", "book_doctor": "حجز موعد", "journey_heading": "خطوات حجز الموعد", "journey_sub": "حجز إلكتروني مباشر مع تحقق فوري من الأوقات المتاحة دون انتظار.", "journey_s1_title": "اختر العيادة والطبيب", "journey_s1_desc": "تصفح الأطباء المتاحين في طب الأسنان، القلب، الجلدية، العظام، وعلم النفس.", "journey_s2_title": "حدّد الموعد المناسب", "journey_s2_desc": "استعرض الأيام المتاحة حتى 90 يوماً مقدماً مع عرض فوري للأوقات الشاغرة كل 30 دقيقة.", "journey_s3_title": "تأكيد فوري في الجدول", "journey_s3_desc": "يُسجّل موعدك مباشرة في نظام المستشفى مع حماية تلقائية تمنع تضارب المواعيد.", "visit_section_title": "زيارة المرضى المنوّمين", "visit_section_desc": "ابحث بخصوصية باسم المريض الكامل أو رقم الغرفة واحجز فترة زيارة هادئة ومنظّمة مدتها 30 دقيقة.", "visit_cta": "حجز موعد زيارة", "hours_heading": "أوقات العيادات والزيارة", "outpatient_hours_title": "العيادات الخارجية", "outpatient_hours_days": "الأحد إلى الخميس", "outpatient_hours_time": "8:00 ص إلى 2:00 م", "outpatient_hours_detail": "استشارات تخصصية كل 30 دقيقة، متاحة للحجز حتى 90 يوماً مقدماً. تغلق الجمعة والسبت.", "inpatient_hours_title": "زيارة المرضى المنوّمين", "inpatient_hours_days": "مفتوحة يومياً", "inpatient_hours_time": "10:00 ص إلى 1:00 م، و4:00 م إلى 8:00 م", "inpatient_hours_detail": "زائران كحد أقصى في كل فترة للأجنحة المستقرة. زيارات العناية المركزة تُنسّق عبر الطاقم الطبي.", "quick_access_heading": "إمكانية الوصول وبوابة الموظفين", "appt_title": "حجز موعد", "appt_desc": "احجز موعداً عند أحد أطبائنا المختصين.", "visit_title": "حجز زيارة", "visit_desc": "زُر مريضاً منوّماً في المستشفى.", "settings_title": "الإعدادات", "settings_desc": "حجم الخط ومقياس الواجهة والسطوع والقارئ الصوتي.", "employees_title": "الموظفون", "employees_desc": "دخول الأطباء والموارد البشرية والصيدلية والإدارة.", "summary_title": "بطاقة الموعد", "summary_patient": "المريض", "summary_clinic": "القسم", "summary_doctor": "الطبيب", "summary_date": "التاريخ", "summary_time": "الوقت", "summary_empty": "لم يُختر بعد", "step_patient": "بيانات المريض", "step_clinic": "القسم والطبيب", "step_schedule": "التاريخ والوقت", "step_visitor": "بيانات الزائر", "step_find_patient": "البحث عن المريض المنوّم", "login_sub": "سجّل الدخول برقمك الوظيفي للوصول إلى جداول العيادات وسجلات المرضى والعمليات.", "phone": "رقم الهاتف", "phone_hint": "10 أرقام على الأقل", "date": "التاريخ", "time": "الوقت", "choose": "-- اختر --", "loading": "جارٍ التحميل…", "error_loading": "تعذّر التحميل. حاول مرة أخرى.", "patient_name": "اسم المريض", "specialty": "التخصص", "choose_specialty": "-- اختر التخصص --", "doctor": "الطبيب", "choose_doctor": "-- اختر الطبيب --", "appt_hours": "المواعيد: من الأحد إلى الخميس، من 8:00 ص إلى 2:00 م، كل 30 دقيقة", "pick_doctor_date": "اختر الطبيب والتاريخ لعرض الأوقات المتاحة.", "no_slots": "لا توجد أوقات متاحة في هذا اليوم.", "booked": "محجوز", "book_appt_btn": "احجز الموعد", "pick_date": "يرجى اختيار تاريخ من التقويم.", "pick_time": "يرجى اختيار الوقت.", "visitor_name": "اسم الزائر", "visiting_hours": "أوقات الزيارة: 10:00 ص إلى 1:00 م و 4:00 م إلى 8:00 م", "visit_date": "تاريخ الزيارة", "patient_room": "المريض والغرفة", "pick_date_first": "اختر تاريخاً، ثم اكتب اسم المريض أو رقم غرفته واضغط بحث.", "pick_patient_first": "اختر مريضاً لعرض الأوقات.", "visits_count": "زيارة محجوزة في هذا اليوم", "icu_only": "العناية المركزة: يرتّب الطاقم الطبي الزيارات", "stable": "مستقر", "critical": "حرج", "room": "الغرفة", "visit_time": "وقت الزيارة", "full": "ممتلئ", "book_visit_btn": "احجز الزيارة", "pick_patient": "يرجى اختيار المريض.", "timeline_legend": "كل نقطة تمثل زيارة محجوزة في ذلك اليوم.", "settings_sub": "تُحفظ هذه الإعدادات على هذا الجهاز وتُطبَّق على كل الصفحات.", "text_size": "حجم الخط", "gui_size": "حجم الواجهة", "ai_volume": "مستوى صوت القارئ", "brightness": "السطوع", "test_voice": "تجربة الصوت", "test_voice_text": "مرحباً، هذا هو القارئ الصوتي لمستشفى الفكي.", "reset": "إعادة الضبط", "saved_auto": "تُحفظ التغييرات تلقائياً.", "staff_login": "دخول الموظفين", "emp_id": "الرقم الوظيفي", "password": "كلمة المرور", "login_btn": "دخول", "welcome_user": "مرحباً، {name}", "logout": "تسجيل الخروج", "role_CEO": "الرئيس التنفيذي", "role_HR": "الموارد البشرية", "role_PHARMACIST": "صيدلي", "role_DOCTOR": "طبيب", "role_STAFF": "موظف", "my_patients": "مرضاي", "all_patients": "مرضى الأطباء", "employees_tab": "الموظفون", "pharmacy_tab": "الصيدلية", "log_tab": "سجل النشاط", "appointments": "المواعيد", "admitted": "المرضى المنوّمون تحت العلاج", "col_id": "الرقم", "col_patient": "المريض", "col_phone": "الهاتف", "col_date": "التاريخ", "col_time": "الوقت", "col_doctor": "الطبيب", "col_specialty": "التخصص", "col_room": "الغرفة", "col_type": "الحالة", "col_since": "بداية العلاج", "col_name": "الاسم", "col_job": "المسمى الوظيفي", "col_dept": "القسم", "col_role": "الدور", "col_action": "إجراء", "col_med": "الدواء", "col_qty": "الكمية", "col_pharmacy": "الصيدلية", "col_when": "التاريخ / الوقت", "col_event": "الحدث", "col_who": "بواسطة", "col_details": "التفاصيل", "col_ip": "عنوان IP", "col_total": "الإجمالي", "col_status": "الحالة", "upcoming": "قادم", "past": "سابق", "no_rows": "لا توجد بيانات.", "hire_title": "توظيف موظف جديد", "hire_btn": "توظيف", "hire_type": "النوع", "type_DOCTOR": "طبيب", "type_MEDICAL": "طاقم طبي آخر (تمريض…)", "type_PHARMACIST": "صيدلي", "type_HR": "موارد بشرية", "type_STAFF": "موظف غير طبي", "job_title_spec": "المسمى الوظيفي / التخصص", "kick": "فصل", "confirm_kick": "هل تريد فصل {name} من المستشفى؟", "you": "(أنت)", "protected": "محمي", "prescriptions": "وصفات المرضى (الأدوية المصروفة)", "stock_title": "توفر الأدوية", "pharmacy_stock": "مخزون الصيدلية", "st_in": "متوفر", "st_low": "مخزون منخفض", "st_wh": "متوفر في مستودع آخر فقط", "st_out": "غير متوفر", "staff_no_access": "لا توجد لوحة تحكم لحسابك. يرجى التواصل مع الموارد البشرية.", "ev_LOGIN": "تسجيل دخول", "ev_LOGIN_FAILED": "محاولة دخول فاشلة", "ev_LOGOUT": "تسجيل خروج", "ev_APPOINTMENT": "حجز موعد", "ev_VISIT": "حجز زيارة", "ev_HIRE": "توظيف", "ev_KICK": "فصل", "fill_all": "يرجى تعبئة جميع الحقول.", "phone_short": "يجب أن يحتوي رقم الهاتف على 10 أرقام على الأقل.", "past_date": "يرجى اختيار تاريخ اليوم أو تاريخ لاحق.", "bad_time": "يرجى اختيار أحد الأوقات المتاحة.", "doctor_mismatch": "هذا الطبيب لا يعمل في التخصص المختار.", "slot_taken": "لدى هذا الطبيب موعد في نفس التاريخ والوقت. يرجى اختيار وقت آخر.", "appt_ok": "تم حجز الموعد بنجاح", "visit_ok": "تم حجز الزيارة بنجاح، وهي بانتظار موافقة الطاقم الطبي.", "visit_dup": "لديك زيارة محجوزة لهذا المريض في نفس الوقت.", "visit_full": "هذا الوقت ممتلئ لهذا المريض (زائران كحد أقصى). يرجى اختيار وقت آخر.", "critical_visit": "زيارة المرضى في الحالات الحرجة تتطلب موافقة الطاقم الطبي.", "db_error": "خطأ في قاعدة البيانات: {msg}", "login_failed": "الرقم الوظيفي أو كلمة المرور غير صحيحة.", "login_required": "يرجى تسجيل الدخول أولاً.", "no_permission": "ليست لديك صلاحية للقيام بذلك.", "logged_out": "تم تسجيل الخروج.", "hire_fields": "الاسم والنوع والمسمى الوظيفي والقسم حقول مطلوبة.", "hired": "تم توظيف {name}. الرقم الوظيفي: {id}، كلمة المرور: {pw}", "kicked": "تم فصل {name}.", "cant_kick_ceo": "لا يمكن فصل الرئيس التنفيذي.", "cant_kick_self": "لا يمكنك فصل نفسك.", "not_found": "الموظف غير موجود.", "db_down_title": "تعذّر الاتصال بقاعدة البيانات", "db_check": "تأكد من:", "db_c1": "أن خادم MySQL يعمل.", "db_c2": "أنك شغّلت sql/schema_eer.sql ثم sql/website_addon.sql.", "db_c3": "صحة DB_USER و DB_PASSWORD في أعلى ملف app.py.", "prev_month": "الشهر السابق", "next_month": "الشهر التالي", "selected_date": "التاريخ المختار", "ai_on": "تم تشغيل القارئ الصوتي.", "patient_query": "اسم المريض الكامل أو رقم الغرفة", "patient_query_hint": "حفاظاً على الخصوصية، اكتب اسم المريض الكامل كما هو أو رقم غرفته (مثل Ward A-12).", "find_btn": "بحث", "patient_not_found": "لا يوجد مريض منوَّم بهذا الاسم أو رقم الغرفة. يرجى التحقق من الكتابة.", "patient_in_room": "المريض في هذه الغرفة", "too_far": "الحجز متاح حتى {days} يوماً مقدماً.", "clinic_closed": "العيادات مغلقة يومي الجمعة والسبت. يرجى اختيار يوم من الأحد إلى الخميس.", "csrf_failed": "انتهت صلاحية الجلسة. يرجى المحاولة مرة أخرى.", "too_many_logins": "محاولات كثيرة بكلمة مرور خاطئة. يرجى الانتظار {minutes} دقائق ثم المحاولة مرة أخرى.", "pw_title": "تغيير كلمة المرور", "pw_current": "كلمة المرور الحالية", "pw_new": "كلمة المرور الجديدة", "pw_confirm": "أعد كتابة كلمة المرور الجديدة", "pw_hint": "{n} أحرف على الأقل، ولا تكون pass123.", "pw_btn": "تغيير كلمة المرور", "pw_wrong_current": "كلمة المرور الحالية غير صحيحة.", "pw_too_short": "يجب أن تتكون كلمة المرور الجديدة من {n} أحرف على الأقل.", "pw_mismatch": "كلمتا المرور الجديدتان غير متطابقتين.", "pw_same": "اختر كلمة مرور جديدة تختلف عن كلمتك الحالية وعن pass123.", "pw_changed": "تم تغيير كلمة المرور.", "pw_default_warning": "ما زلت تستخدم كلمة المرور الافتراضية (pass123). يرجى تغييرها:", "ev_PASSWORD": "تغيير كلمة المرور", "kick_appts": "مواعيده القادمة: {same} نُقلت إلى طبيب آخر في نفس الوقت، و{moved} نُقلت إلى أقرب وقت متاح، و{hold} معلّقة حتى يتوفر طبيب.", "on_hold": "معلّق", "on_hold_hint": "بانتظار طبيب متاح في هذا التخصص. سيُحجز تلقائياً.", "ev_REBOOKED": "حجز من قائمة الانتظار", "col_action_doc": "إجراء", "admit": "تنويم", "admit_as": "التنويم كـ", "room_ward": "الجناح", "room_icu": "سرير العناية المركزة", "room_label": "الجناح (مستقر) أو سرير العناية المركزة (حرج)", "admit_btn": "تنويم المريض", "admitted_tag": "منوَّم", "discharge": "خروج", "confirm_discharge": "إخراج {name}؟ سينتهي العلاج ويغادر المريض المستشفى.", "admit_fields": "اختر مستقر أو حرج واكتب الجناح أو سرير العناية المركزة.", "room_too_long": "اسم الجناح أو السرير طويل جداً.", "already_admitted": "{name} منوَّم بالفعل.", "bed_taken": "سرير العناية المركزة {room} مشغول. يرجى اختيار سرير آخر.", "admitted_ok": "تم تنويم {name} ({room}).", "discharged_ok": "تم إخراج {name} ويمكنه العودة إلى المنزل.", "ev_ADMIT": "تنويم", "ev_DISCHARGE": "خروج", "gallery_heading": "{specialty} بالصور", "gallery_alt": "صورة {specialty} رقم {n}", "photo_credits": "حقوق الصور", "credits_title": "حقوق الصور", "credits_intro": "الصور في الصفحة الرئيسية صور حرة الاستخدام (ملكية عامة أو CC0 أو CC BY أو CC BY-SA). شكراً لكل المصورين.", "col_photo": "الصورة", "col_title": "العنوان", "col_author": "المصور", "col_license": "الترخيص", "col_source": "المصدر", "view_source": "عرض الأصل"};window.DEMO_DB_AR = {"Elfiki-hospital": "مستشفى الفكي", "Shaqra, Saudi Arabia": "شقراء، المملكة العربية السعودية", "Riyadh, Saudi Arabia": "شقراء، المملكة العربية السعودية", "Administration": "الإدارة", "Emergency": "الطوارئ", "Pharmacy": "الصيدلية", "Intensive Care": "العناية المركزة", "Outpatients": "العيادات الخارجية", "Dentistry": "طب الأسنان", "Psychology": "علم النفس", "Cardiology": "أمراض القلب", "Dermatology": "الأمراض الجلدية", "Orthopedics": "جراحة العظام", "Dentist": "طبيب أسنان", "Psychologist": "أخصائي نفسي", "Cardiologist": "طبيب قلب", "Dermatologist": "طبيب جلدية", "Orthopedic Surgeon": "جراح عظام", "Emergency Medicine": "طب الطوارئ", "Critical Care": "العناية الحرجة", "Family Medicine": "طب الأسرة", "Nursing": "التمريض", "Pharmacist": "صيدلي", "HR Manager": "مدير الموارد البشرية", "Chief Executive Officer": "الرئيس التنفيذي", "Hospital Director": "مدير المستشفى"};</script>
+    <script src="/elfiki-Hospital-/static/demo-engine.js?v=1" defer></script>
+    <script src="/elfiki-Hospital-/static/app.js?v=11" defer></script>
+</head>
+<body class="">
+    <a class="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
+
+    <!-- Tier 1: Clinical Utility Ribbon -->
+    <div class="utility-bar topbar">
+        <div class="utility-inner">
+            <div class="utility-info">
+                
+                <span class="utility-location">شقراء، المملكة العربية السعودية</span>
+                
+            </div>
+
+            <div class="topbar-controls">
+                <button type="button" id="themeToggle" class="icon-btn"
+                        aria-label="تبديل المظهر" title="تبديل المظهر">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.5"/>
+                        <path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+                    </svg>
+                </button>
+
+                <label class="ai-switch" title="يقرأ الصفحة بصوت عالٍ. اضغط على أي نص لسماعه.">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9v6h4l5 4V5L8 9z"/>
+                        <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/>
+                    </svg>
+                    <span class="ai-label">القارئ الصوتي</span>
+                    <input type="checkbox" id="aiToggle" role="switch">
+                    <span class="track" aria-hidden="true"></span>
+                </label>
+
+                <a class="lang-btn"
+                   href="/elfiki-Hospital-/credits/"
+                   lang="en">
+                    English
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tier 2: Main Sticky Clinical Navbar -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="/elfiki-Hospital-/ar/" class="brand-link">
+                <span class="asclepius-wrap brand-asclepius" aria-hidden="true">
+    
+    <img class="logo-for-light" src="/elfiki-Hospital-/static/img/logo-asclepius.svg" alt="" width="24" height="52">
+    <img class="logo-for-dark" src="/elfiki-Hospital-/static/img/logo-asclepius-dark.svg" alt="" width="24" height="52">
+    
+</span>
+                <span class="brand-text">
+                    <span class="brand-name">مستشفى الفكي</span>
+                    <span class="brand-sub">المركز الطبي، شقراء</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="التنقل الرئيسي">
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        popovertarget="site-menu"
+                        popovertargetaction="toggle"
+                        aria-controls="site-menu"
+                        aria-label="القائمة">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <span class="menu-toggle-label">القائمة</span>
+                </button>
+
+                <ul id="site-menu" class="site-menu">
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/" >
+                            الرئيسية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/appointment/" >
+                            حجز موعد
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/visit/" >
+                            حجز زيارة
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/employees/" >
+                            الموظفون
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/elfiki-Hospital-/ar/settings/" >
+                            الإعدادات
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            
+            <a href="/elfiki-Hospital-/ar/appointment/" class="btn btn-nav nav-cta">
+                <span>احجز موعداً الآن</span>
+                <span class="btn-well btn-well-sm" aria-hidden="true">
+                    <svg class="dir-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 10h12M11 5l5 5-5 5"/>
+                    </svg>
+                </span>
+            </a>
+            
+        </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+        
+            
+        
+
+        
+<div class="page-shell">
+    <header class="page-head">
+        <h1>حقوق الصور</h1>
+        <p class="page-lead">الصور في الصفحة الرئيسية صور حرة الاستخدام (ملكية عامة أو CC0 أو CC BY أو CC BY-SA). شكراً لكل المصورين.</p>
+    </header>
+
+    
+    <section class="surface-panel credits-section" id="dentistry">
+        <h2>طب الأسنان <span class="muted num">(26)</span></h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الصورة</th>
+                        <th>العنوان</th>
+                        <th>المصور</th>
+                        <th>الترخيص</th>
+                        <th>المصدر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/01.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Dental exam DVIDS131700</td>
+                        <td dir="auto">Petty Officer 2nd Class Erik Barker</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Dental_exam_DVIDS131700.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/02.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Geriatric patient receiving dental care</td>
+                        <td dir="auto">Kmmtrn</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Geriatric_patient_receiving_dental_care.png" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/03.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">US Navy 040127-N-5134H-002 Dental Technician Ramon Loporto, reviews the X-ray taken of her patient&#39;s teeth</td>
+                        <td dir="auto">U.S. Navy photo by Photographer&#39;s Mate 2nd Class Casey R. Hutchens.</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:US_Navy_040127-N-5134H-002_Dental_Technician_Ramon_Loporto,_reviews_the_X-ray_taken_of_her_patient%27s_teeth.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/04.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Frail elderly patient receiving dental care</td>
+                        <td dir="auto">Warren Schneider</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Frail_elderly_patient_receiving_dental_care.png" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/05.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Dentist Examining Patient’s Teeth with Dental Mirror</td>
+                        <td dir="auto">Jameswasswa</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Dentist_Examining_Patient%E2%80%99s_Teeth_with_Dental_Mirror.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/06.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Sailor performs a dental cleaning on a Colombian patient during Continuing Promise 2017 in Colombia. (32907780043)</td>
+                        <td dir="auto">Official U.S. Navy Page from United States of America</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener license" target="_blank">CC BY 2.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Sailor_performs_a_dental_cleaning_on_a_Colombian_patient_during_Continuing_Promise_2017_in_Colombia._(32907780043).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/07.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">US Navy 100606-N-4044H-189 Lina Alsad examines the teeth of a Vietnamese patient during a Pacific Partnership 2010 dental civic action program</td>
+                        <td dir="auto">U.S. Navy photo by Mass Communication Specialist 2nd Class Eddie Harrison</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:US_Navy_100606-N-4044H-189_Lina_Alsad_examines_the_teeth_of_a_Vietnamese_patient_during_a_Pacific_Partnership_2010_dental_civic_action_program.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/08.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">US Navy 020729-N-1280S-001 A Dental Officer works on a Patient in the Ship&#39;s Dental Facility</td>
+                        <td dir="auto">U.S. Navy photo</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:US_Navy_020729-N-1280S-001_A_Dental_Officer_works_on_a_Patient_in_the_Ship%27s_Dental_Facility.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/09.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Dental hygienist at work</td>
+                        <td dir="auto">photo taken by flickr user baskyes</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener license" target="_blank">CC BY 2.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Dental_hygienist_at_work.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/10.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Guantanamo dental clinic</td>
+                        <td dir="auto">Michael Baltz</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Guantanamo_dental_clinic.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/11.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Dr. James McCarl and dental assistant with young patient</td>
+                        <td dir="auto">Marjory Collins</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Dr._James_McCarl_and_dental_assistant_with_young_patient.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/12.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Sussi Yamaguchi, left, a team lead with the University of San Diego Pre-Dental Society, observes as Indonesian army 1st Lt. Freddy Dharmawan prepares an Indonesian patient for a dental checkup aboard Military 120603-N-GW695-005</td>
+                        <td dir="auto">MC2 Stephen M. Votaw</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Sussi_Yamaguchi,_left,_a_team_lead_with_the_University_of_San_Diego_Pre-Dental_Society,_observes_as_Indonesian_army_1st_Lt._Freddy_Dharmawan_prepares_an_Indonesian_patient_for_a_dental_checkup_aboard_Military_120603-N-GW695-005.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/13.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Dental X-Ray</td>
+                        <td dir="auto">Clarck Desire</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Dental_X-Ray.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/14.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Tooth Extraction in Action- The 86th Dental Squadron (9478737)</td>
+                        <td dir="auto">U.S. Air Force photo by Airman Paden Henry</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Tooth_Extraction_in_Action-_The_86th_Dental_Squadron_(9478737).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/15.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">ORTHODONTIC REVERSE-PULL HEADGEAR - FEMALE PATIENT 16 HOURS DAILY WEAR</td>
+                        <td dir="auto">Orthodontist101</td>
+                        <td>
+                            
+                                <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener license" target="_blank">CC0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:ORTHODONTIC_REVERSE-PULL_HEADGEAR_-_FEMALE_PATIENT_16_HOURS_DAILY_WEAR.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/16.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Pacific Partnership 2022 conducts dental exams at Mataniko Dental Clinic (7404260)</td>
+                        <td dir="auto">U.S. Navy photo by Petty Officer 3rd Class Raphael McCorey</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2022_conducts_dental_exams_at_Mataniko_Dental_Clinic_(7404260).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/17.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Dental hygienist sees patient during Southern Care 2014 140626-A-ZP772-981</td>
+                        <td dir="auto">Capt. Charles An</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Dental_hygienist_sees_patient_during_Southern_Care_2014_140626-A-ZP772-981.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/18.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">US, Ghana treat dental patients during AL26 MEDREX (9666381)</td>
+                        <td dir="auto">U.S. Army photo by Staff Sgt. Catessa Palone</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:US,_Ghana_treat_dental_patients_during_AL26_MEDREX_(9666381).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/19.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">160322-M-QB247-386 - 1st Dental Battalion completes long awaited ADAL-X</td>
+                        <td dir="auto">Cpl. Carson Gramley</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:160322-M-QB247-386_-_1st_Dental_Battalion_completes_long_awaited_ADAL-X.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/20.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Dental outreach</td>
+                        <td dir="auto">Enockbrodie91</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Dental_outreach.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/21.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Dental practitioners conduct dental exams during Continuing Promise 2015. (17788657538)</td>
+                        <td dir="auto">Official U.S. Navy Page from United States of America</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Dental_practitioners_conduct_dental_exams_during_Continuing_Promise_2015._(17788657538).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/22.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">US Navy 110503-N-NY820-309 A dental patient waits his turn for Lt. Cmdr. Michael Rudman during a Continuing Promise 2011 dental community service p</td>
+                        <td dir="auto">U.S. Navy photo by Mass Communication Specialist 2nd Class Eric C. Tretter</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:US_Navy_110503-N-NY820-309_A_dental_patient_waits_his_turn_for_Lt._Cmdr._Michael_Rudman_during_a_Continuing_Promise_2011_dental_community_service_p.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/23.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Tooth Extraction in Action- The 86th Dental Squadron (9478735)</td>
+                        <td dir="auto">U.S. Air Force photo by Airman Paden Henry</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Tooth_Extraction_in_Action-_The_86th_Dental_Squadron_(9478735).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/24.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Dentist adjusting braces to patient</td>
+                        <td dir="auto">Shixart1985</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener license" target="_blank">CC BY 2.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Dentist_adjusting_braces_to_patient.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/25.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">A Navy dentist exames a patient at sea</td>
+                        <td dir="auto">Official U.S. Navy Page</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:A_Navy_dentist_exames_a_patient_at_sea.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/dentistry/26.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">257th Medical Detachment dentist treats a Vietnamese patient during Operation Lam Son II</td>
+                        <td dir="auto">SSG Howard C. Breedlove</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:257th_Medical_Detachment_dentist_treats_a_Vietnamese_patient_during_Operation_Lam_Son_II.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+    
+    <section class="surface-panel credits-section" id="psychology">
+        <h2>علم النفس <span class="muted num">(6)</span></h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الصورة</th>
+                        <th>العنوان</th>
+                        <th>المصور</th>
+                        <th>الترخيص</th>
+                        <th>المصدر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/psychology/01.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">A session with a psychotherapist (751707089)</td>
+                        <td dir="auto">Mike Renlund</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener license" target="_blank">CC BY 2.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:A_session_with_a_psychotherapist_(751707089).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/psychology/02.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Photograph of Counseling Session with Corpsmen - DPLA - 5b014ce67e6979b14df1ed341396a160</td>
+                        <td dir="auto">Department of Agriculture. Forest Service. Region 9 (Eastern Region). 1965</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Photograph_of_Counseling_Session_with_Corpsmen_-_DPLA_-_5b014ce67e6979b14df1ed341396a160.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/psychology/03.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Draft dodgers being counseled 1967</td>
+                        <td dir="auto">Laura Jones</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener license" target="_blank">CC BY-SA 3.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Draft_dodgers_being_counseled_1967.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/psychology/04.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Michele Linger, left, Sexual Assault Response Coordinator (SARC), lends an ear to a Joint Task Force Guantanamo service member, during a counseling session, at Guantanamo Bay, Cuba, Mar. 25, 2010 100325-A-TE473-002</td>
+                        <td dir="auto">Army Spc. Juanita Philip</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Michele_Linger,_left,_Sexual_Assault_Response_Coordinator_(SARC),_lends_an_ear_to_a_Joint_Task_Force_Guantanamo_service_member,_during_a_counseling_session,_at_Guantanamo_Bay,_Cuba,_Mar._25,_2010_100325-A-TE473-002.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/psychology/05.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Counselling</td>
+                        <td dir="auto">Aubry Arihona</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Counselling.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/psychology/06.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Psychologist at work</td>
+                        <td dir="auto">Healme24</td>
+                        <td>
+                            
+                                <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener license" target="_blank">CC0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Psychologist_at_work.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+    
+    <section class="surface-panel credits-section" id="cardiology">
+        <h2>أمراض القلب <span class="muted num">(10)</span></h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الصورة</th>
+                        <th>العنوان</th>
+                        <th>المصور</th>
+                        <th>الترخيص</th>
+                        <th>المصدر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/01.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Heart monitor, 1965 (51652725634)</td>
+                        <td dir="auto">Seattle Municipal Archives from Seattle, WA</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener license" target="_blank">CC BY 2.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Heart_monitor,_1965_(51652725634).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/02.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Veloergometria</td>
+                        <td dir="auto">Karlarndthans 17:23, 6. Jun. 2010 (CEST)</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Veloergometria.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/03.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">US Navy 060829-N-1577S-056 Aloha Medical Mission volunteer Patti Aylward embarked with the Medical Treatment Facility aboard the Military Sealift Command hospital ship USNS Mercy (T-AH 19), administers an EKG on a patient</td>
+                        <td dir="auto">U.S. Navy photo by Mass Communication Specialist 2nd Class Timothy F. Sosa</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:US_Navy_060829-N-1577S-056_Aloha_Medical_Mission_volunteer_Patti_Aylward_embarked_with_the_Medical_Treatment_Facility_aboard_the_Military_Sealift_Command_hospital_ship_USNS_Mercy_(T-AH_19),_administers_an_EKG_on_a_patient.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/04.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Cardiopulmonary clinic provides best patient care 150515-F-MI136-037</td>
+                        <td dir="auto">Airman 1st Class Rachel Loftis</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Cardiopulmonary_clinic_provides_best_patient_care_150515-F-MI136-037.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/05.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Reserve Citizen Airmen bolster readiness through LAMAT 25 (8978308)</td>
+                        <td dir="auto">U.S. Air Force photo by Maj. Stephani Schafer</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Reserve_Citizen_Airmen_bolster_readiness_through_LAMAT_25_(8978308).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/06.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">1st Battalion, 12th Cavalry Regiment, conducts a medical training exercise alongside NATO Partners (9574543)</td>
+                        <td dir="auto">U.S. Army photo by Pfc. Andre Gremillion Jr</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:1st_Battalion,_12th_Cavalry_Regiment,_conducts_a_medical_training_exercise_alongside_NATO_Partners_(9574543).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/07.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">110516-F-CF975-115 (5750909514)</td>
+                        <td dir="auto">U.S. Department of Defense Current Photos</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:110516-F-CF975-115_(5750909514).jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/08.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">US Navy 110727-N-YR391-008 Hospitalman Edwin Torres instructs Jurgen Comberg, a college preparatory medical arts magnet high school student attendi</td>
+                        <td dir="auto">U.S. Navy photo by Mass Communication Specialist 2nd Class Gary Granger Jr.</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:US_Navy_110727-N-YR391-008_Hospitalman_Edwin_Torres_instructs_Jurgen_Comberg,_a_college_preparatory_medical_arts_magnet_high_school_student_attendi.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/09.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">Hospital inspection and patient interaction during medical equipment handover, 2026-06-26</td>
+                        <td dir="auto">Press Information Department</td>
+                        <td>
+                            
+                                Public domain
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:Hospital_inspection_and_patient_interaction_during_medical_equipment_handover,_2026-06-26.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <img src="/elfiki-Hospital-/static/img/gallery/cardiology/10.jpg" width="80" height="60"
+                                 loading="lazy" decoding="async" alt="" class="credits-thumb">
+                        </td>
+                        <td dir="auto">IRhythm ZIO® XT Patch</td>
+                        <td dir="auto">KamenG</td>
+                        <td>
+                            
+                                <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>
+                            
+                        </td>
+                        <td>
+                            
+                                <a href="https://commons.wikimedia.org/wiki/File:IRhythm_ZIO%C2%AE_XT_Patch.jpg" rel="noopener" target="_blank">عرض الأصل</a>
+                            
+                        </td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+    
+</div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/elfiki-Hospital-/ar/" class="brand-link footer-wordmark">
+                    <span class="asclepius-wrap brand-asclepius brand-asclepius-sm" aria-hidden="true">
+    
+    <img class="logo-for-light" src="/elfiki-Hospital-/static/img/logo-asclepius.svg" alt="" width="24" height="52">
+    <img class="logo-for-dark" src="/elfiki-Hospital-/static/img/logo-asclepius-dark.svg" alt="" width="24" height="52">
+    
+</span>
+                    <span class="brand-text">
+                        <span class="brand-name">مستشفى الفكي</span>
+                        <span class="brand-sub">شقراء، المملكة العربية السعودية</span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="footer-contact">
+                
+                    <a href="tel:+966110000000" class="footer-contact-item">
+                        <span class="footer-label">الهاتف</span>
+                        <bdi dir="ltr" class="footer-value num bidi-ltr">+966 11 000 0000</bdi>
+                    </a>
+                
+                
+                    <a href="mailto:info@elfiki-hospital.sa" class="footer-contact-item">
+                        <span class="footer-label">البريد الإلكتروني</span>
+                        <bdi dir="ltr" class="footer-value bidi-ltr">info@elfiki-hospital.sa</bdi>
+                    </a>
+                
+            </div>
+
+            <nav class="footer-nav" aria-label="التنقل الرئيسي">
+                <a href="/elfiki-Hospital-/ar/appointment/">حجز موعد</a>
+                <a href="/elfiki-Hospital-/ar/visit/">حجز زيارة</a>
+                <a href="/elfiki-Hospital-/ar/settings/">الإعدادات</a>
+                <a href="/elfiki-Hospital-/ar/employees/">الموظفون</a>
+                <a href="/elfiki-Hospital-/ar/credits/">حقوق الصور</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
