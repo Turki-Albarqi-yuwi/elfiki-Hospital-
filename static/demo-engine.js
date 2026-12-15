@@ -298,7 +298,7 @@
                         time: hm,
                         label: timeLabel(hm),
                         available: p.patient_type !== "CRITICAL" && (counts[hm] || 0) < MAX_VISITORS_PER_SLOT,
-                        reason: p.patient_type === "CRITICAL" ? t("icu_only") : t("slot_full"),
+                        reason: p.patient_type === "CRITICAL" ? t("icu_only") : t("full"),
                     }));
                 return {
                     id: p.patient_id,
@@ -411,7 +411,7 @@
             addLog(db, "APPOINTMENT", name, `${doc.full_name} on ${day} at ${slot}`);
             saveDB(db);
 
-            showFlash(t("appt_saved", { doctor: doc.full_name, date: day, time: timeLabel(slot) }), "success");
+            showFlash(t("appt_ok"), "success");
 
             // Trigger reload of slots so newly booked time immediately appears unavailable
             const docSelect = form.querySelector("#doctor_id");
@@ -442,14 +442,14 @@
             }
             const count = db.visits.filter((v) => Number(v.patient_id) === patId && v.date === day && v.time === slot).length;
             if (count >= MAX_VISITORS_PER_SLOT) {
-                showFlash(t("slot_full"), "error");
+                showFlash(t("visit_full"), "error");
                 return;
             }
             db.visits.push({ patient_id: patId, visitor_name: visitor, phone, date: day, time: slot });
             addLog(db, "VISIT", visitor, `${pat.room} on ${day} at ${slot}`);
             saveDB(db);
 
-            showFlash(t("visit_saved", { date: day, time: timeLabel(slot) }), "success");
+            showFlash(t("visit_ok"), "success");
             const findBtn = document.getElementById("findPatient");
             if (findBtn) findBtn.click();
         }
@@ -756,7 +756,7 @@
                     const pat = appt && patientById(db, appt.patient_id);
                     if (!pat || !room) return;
                     if (pType === "CRITICAL" && db.patients.some((p) => p.patient_type === "CRITICAL" && p.room && p.room.toLowerCase() === room.toLowerCase())) {
-                        showFlash(t("icu_taken", { bed: room }), "error");
+                        showFlash(t("bed_taken", { room }), "error");
                         return;
                     }
                     pat.patient_type = pType;
@@ -857,8 +857,8 @@
                     showFlash(t("pw_too_short", { n: MIN_PW }), "error");
                     return;
                 }
-                if (nw === DEFAULT_PW) {
-                    showFlash(t("pw_not_default"), "error");
+                if (nw === cur || nw === DEFAULT_PW) {
+                    showFlash(t("pw_same"), "error");
                     return;
                 }
                 if (nw !== cf) {
