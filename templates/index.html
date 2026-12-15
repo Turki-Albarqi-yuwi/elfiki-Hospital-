@@ -36,8 +36,30 @@
                         </svg>
                     </span>
                 </a>
+                <a href="{{ url_for('visit') }}" class="btn btn-hero-ghost">
+                    <span>{{ t('visit_cta') }}</span>
+                </a>
             </div>
         </div>
+
+        {% if clinics %}
+        <div class="hero-ledger" aria-label="{{ t('hours_heading') }}">
+            <div class="hero-ledger-inner">
+                <div class="hero-stat">
+                    <span class="hero-stat-val num">{{ '%02d'|format(clinics|length) }}</span>
+                    <span class="hero-stat-label">{{ t('hero_stat_clinics') }}</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-val num">{{ '%02d'|format(doctors|length) }}</span>
+                    <span class="hero-stat-label">{{ t('hero_stat_doctors') }}</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-val num">{{ t('outpatient_hours_time') }}</span>
+                    <span class="hero-stat-label">{{ t('outpatient_hours_days') }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
     </div>
 
     <!-- Quick Appointment Finder Dock (inspired by HMG / Fakeeh Care speed-to-care UX) -->
@@ -107,6 +129,7 @@
                 </div>
                 <div class="dept-content">
                     <div class="dept-body">
+                        <span class="dept-index num" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
                         <h3>{{ tr(clinic.name) }}</h3>
                         <p class="dept-docs">
                             {% for d in clinic.doctors %}{{ d.full_name }}{% if not loop.last %}, {% endif %}{% endfor %}

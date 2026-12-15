@@ -1,6 +1,6 @@
 ---
 name: Elfiki-hospital / مستشفى الفكي — Architectural Clinical Edition
-version: "4.0.0"
+version: "5.0.0"
 colors:
   # Light theme — Warm Architectural Stone, Crisp White & Deep Clinical Emerald
   surface: "#f6f5f1"
@@ -15,6 +15,8 @@ colors:
   on-primary: "#ffffff"
   gold: "#946c27"
   emergency: "#c6343d"
+  utility-bg: "#111917"
+  utility-ink: "#e4ebe8"
 
   # Dark theme — Calm Architectural Graphite (low-saturation neutrals, zero neon tint)
   dark-surface: "#111312"
@@ -30,7 +32,7 @@ colors:
   dark-gold: "#d6b168"
 ---
 
-# DESIGN.md — Elfiki-hospital / مستشفى الفكي (v4 Unslop Architectural Redesign)
+# DESIGN.md — Elfiki-hospital / مستشفى الفكي (v5 Impeccable Architectural Edition)
 
 Crafted with anti-AI-slop design discipline (inspired by `heydamir/unslop` and top international & Saudi clinical portals):
 
