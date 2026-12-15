@@ -1167,9 +1167,9 @@ def hire(user):
     cursor = conn.cursor()
     try:
         # Your stored procedure creates the employee row and the medical/non-medical row together.
-        # Arguments: name, dept, type, specialty/job title, net pay, period, OUT emp_id
-        result = cursor.callproc("sp_hire_employee", (name, dept_id, emp_type, job_title, None, None, 0))
-        new_id = result[6]
+        # Arguments: name, dept, type, specialty/job title, OUT emp_id
+        result = cursor.callproc("sp_hire_employee", (name, dept_id, emp_type, job_title, 0))
+        new_id = result[4]
         cursor.execute(
             "UPDATE employee SET phone = %s, role = %s, password_hash = %s WHERE emp_id = %s",
             (phone or None, role, generate_password_hash(DEFAULT_PASSWORD), new_id),
@@ -1272,7 +1272,7 @@ def other_doctors(cursor, dept_id, except_id=None):
 def kick_and_move_appointments(emp_id):
     """
     "Kick" = mark the employee as inactive. They can't log in any more and disappear
-    from the lists, but their payroll, visits and other history stay in the database.
+    from the lists, but their visits, treatments and other history stay in the database.
 
     Each upcoming appointment of a kicked doctor goes to another active doctor of the
     same department (specialty):

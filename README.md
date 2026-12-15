@@ -15,6 +15,8 @@ pip install -r requirements.txt
 ```bash
 mysql -u root -p < sql/schema_eer.sql
 mysql -u root -p < sql/website_addon.sql
+# Optional: run constraint & trigger tests (after schema_eer.sql, before website_addon.sql)
+# mysql -u root -p < sql/tests.sql
 ```
 
 ## Run
