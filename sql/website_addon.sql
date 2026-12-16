@@ -69,33 +69,33 @@ ALTER TABLE treatment ADD COLUMN end_date DATE NULL;
 --    Two doctors per clinic means that when one is kicked, their
 --    upcoming appointments can be moved to the other one.
 -- -----------------------------------------------------
-INSERT INTO department (hospital_id, name, type, overseer_dept_id) VALUES
-    (1, 'Dentistry',   'Specialty', 4),
-    (1, 'Psychology',  'Specialty', 4),
-    (1, 'Cardiology',  'Specialty', 4),
-    (1, 'Dermatology', 'Specialty', 4),
-    (1, 'Orthopedics', 'Specialty', 4);
+INSERT INTO department (hospital_id, name, type) VALUES
+    (1, 'Dentistry',   'Specialty'),
+    (1, 'Psychology',  'Specialty'),
+    (1, 'Cardiology',  'Specialty'),
+    (1, 'Dermatology', 'Specialty'),
+    (1, 'Orthopedics', 'Specialty');
 
 -- Doctors hired with your sp_hire_employee procedure
 SET @d = (SELECT dept_id FROM department WHERE hospital_id = 1 AND name = 'Dentistry');
-CALL sp_hire_employee('Dr. Reem Al-Shehri',     @d, 'MEDICAL', 'Dentist',            NULL, NULL, @e);
-CALL sp_hire_employee('Dr. Lama Al-Harbi',      @d, 'MEDICAL', 'Dentist',            NULL, NULL, @e);
+CALL sp_hire_employee('Dr. Reem Al-Shehri',     @d, 'MEDICAL', 'Dentist',            @e);
+CALL sp_hire_employee('Dr. Lama Al-Harbi',      @d, 'MEDICAL', 'Dentist',            @e);
 
 SET @d = (SELECT dept_id FROM department WHERE hospital_id = 1 AND name = 'Psychology');
-CALL sp_hire_employee('Dr. Turki Al-Barqi',     @d, 'MEDICAL', 'Psychologist',       NULL, NULL, @e);
-CALL sp_hire_employee('Dr. Nasser Al-Otaibi',   @d, 'MEDICAL', 'Psychologist',       NULL, NULL, @e);
+CALL sp_hire_employee('Dr. Turki Al-Barqi',     @d, 'MEDICAL', 'Psychologist',       @e);
+CALL sp_hire_employee('Dr. Nasser Al-Otaibi',   @d, 'MEDICAL', 'Psychologist',       @e);
 
 SET @d = (SELECT dept_id FROM department WHERE hospital_id = 1 AND name = 'Cardiology');
-CALL sp_hire_employee('Dr. Sultan Al-Qahtani',  @d, 'MEDICAL', 'Cardiologist',       NULL, NULL, @e);
-CALL sp_hire_employee('Dr. Abeer Al-Dossary',   @d, 'MEDICAL', 'Cardiologist',       NULL, NULL, @e);
+CALL sp_hire_employee('Dr. Sultan Al-Qahtani',  @d, 'MEDICAL', 'Cardiologist',       @e);
+CALL sp_hire_employee('Dr. Abeer Al-Dossary',   @d, 'MEDICAL', 'Cardiologist',       @e);
 
 SET @d = (SELECT dept_id FROM department WHERE hospital_id = 1 AND name = 'Dermatology');
-CALL sp_hire_employee('Dr. Hessa Al-Anazi',     @d, 'MEDICAL', 'Dermatologist',      NULL, NULL, @e);
-CALL sp_hire_employee('Dr. Faisal Al-Shammari', @d, 'MEDICAL', 'Dermatologist',      NULL, NULL, @e);
+CALL sp_hire_employee('Dr. Hessa Al-Anazi',     @d, 'MEDICAL', 'Dermatologist',      @e);
+CALL sp_hire_employee('Dr. Faisal Al-Shammari', @d, 'MEDICAL', 'Dermatologist',      @e);
 
 SET @d = (SELECT dept_id FROM department WHERE hospital_id = 1 AND name = 'Orthopedics');
-CALL sp_hire_employee('Dr. Majed Al-Ghamdi',    @d, 'MEDICAL', 'Orthopedic Surgeon', NULL, NULL, @e);
-CALL sp_hire_employee('Dr. Noura Al-Subaie',    @d, 'MEDICAL', 'Orthopedic Surgeon', NULL, NULL, @e);
+CALL sp_hire_employee('Dr. Majed Al-Ghamdi',    @d, 'MEDICAL', 'Orthopedic Surgeon', @e);
+CALL sp_hire_employee('Dr. Noura Al-Subaie',    @d, 'MEDICAL', 'Orthopedic Surgeon', @e);
 
 -- -----------------------------------------------------
 -- 5) Roles
@@ -113,12 +113,9 @@ UPDATE employee SET full_name = 'Nawaf Al-Muqrin', role = 'HR' WHERE emp_id = 4;
 UPDATE employee          SET full_name = 'Faiseal Abo Zaid', role = 'PHARMACIST' WHERE emp_id = 3;
 UPDATE non_medical_staff SET job_title = 'Pharmacist' WHERE emp_id = 3;
 
--- CEO: Abdullah Al-Rasheed, in Administration, and general manager of hospital 1
-CALL sp_hire_employee('Abdullah Al-Rasheed', 4, 'NON_MEDICAL', 'Chief Executive Officer', NULL, NULL, @ceo);
+-- CEO: Abdullah Al-Rasheed, in Administration
+CALL sp_hire_employee('Abdullah Al-Rasheed', 4, 'NON_MEDICAL', 'Chief Executive Officer', @ceo);
 UPDATE employee SET role = 'CEO' WHERE emp_id = @ceo;
-INSERT INTO general_manager VALUES (@ceo);
-UPDATE hospital SET gm_emp_id = @ceo, gm_appointed_on = CURDATE() WHERE hospital_id = 1;
-DELETE FROM general_manager WHERE emp_id = 4;   -- the HR manager is no longer the general manager
 
 -- -----------------------------------------------------
 -- 6) Employee IDs with at least 3 digits
@@ -158,16 +155,10 @@ FROM employee e JOIN emp_new_id n ON n.full_name = e.full_name;
 
 SET FOREIGN_KEY_CHECKS = 0;
 UPDATE employee              t JOIN emp_map m ON t.emp_id         = m.old_id SET t.emp_id         = m.new_id;
-UPDATE general_manager       t JOIN emp_map m ON t.emp_id         = m.old_id SET t.emp_id         = m.new_id;
 UPDATE medical_staff         t JOIN emp_map m ON t.emp_id         = m.old_id SET t.emp_id         = m.new_id;
 UPDATE non_medical_staff     t JOIN emp_map m ON t.emp_id         = m.old_id SET t.emp_id         = m.new_id;
-UPDATE medical_staff_license t JOIN emp_map m ON t.emp_id         = m.old_id SET t.emp_id         = m.new_id;
-UPDATE payroll               t JOIN emp_map m ON t.emp_id         = m.old_id SET t.emp_id         = m.new_id;
 UPDATE treatment             t JOIN emp_map m ON t.emp_id         = m.old_id SET t.emp_id         = m.new_id;
-UPDATE prescription          t JOIN emp_map m ON t.emp_id         = m.old_id SET t.emp_id         = m.new_id;
 UPDATE visit                 t JOIN emp_map m ON t.approved_by    = m.old_id SET t.approved_by    = m.new_id;
-UPDATE department            t JOIN emp_map m ON t.manager_emp_id = m.old_id SET t.manager_emp_id = m.new_id;
-UPDATE hospital              t JOIN emp_map m ON t.gm_emp_id      = m.old_id SET t.gm_emp_id      = m.new_id;
 SET FOREIGN_KEY_CHECKS = 1;
 
 DROP TEMPORARY TABLE emp_map;

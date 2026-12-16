@@ -191,9 +191,10 @@ def log_event(event, actor_name, emp_id=None, details=None):
         app.logger.warning("Could not write to activity_log: %s", err)
 
 
-# Display brand name override when the database still stores the legacy placeholder name
+# Display brand defaults when the database still stores legacy placeholder values
 BRAND_NAME = "Elfiki-hospital"
 BRAND_EMAIL = "info@elfiki-hospital.sa"
+BRAND_ADDRESS = "Shaqra, Saudi Arabia"
 
 
 def get_hospital():
@@ -205,13 +206,15 @@ def get_hospital():
         fetch=True,
     )
     if not rows:
-        return {"hospital_name": BRAND_NAME, "phone": "+966 11 000 0000", "email": BRAND_EMAIL, "address": "Shaqra, Saudi Arabia"}
+        return {"hospital_name": BRAND_NAME, "phone": "+966 11 000 0000", "email": BRAND_EMAIL, "address": BRAND_ADDRESS}
     info = dict(rows[0])
-    # Replace legacy placeholder naming seamlessly without requiring a destructive DB migration
+    # Replace legacy placeholder naming/city seamlessly without requiring a destructive DB migration
     if not info.get("hospital_name") or info["hospital_name"] == "projHospital":
         info["hospital_name"] = BRAND_NAME
     if not info.get("email") or info["email"] == "info@projhospital.example":
         info["email"] = BRAND_EMAIL
+    if not info.get("address") or info["address"] == "Riyadh, Saudi Arabia":
+        info["address"] = BRAND_ADDRESS
     return info
 
 
@@ -416,7 +419,7 @@ def template_helpers():
     try:
         hospital = get_hospital()
     except mysql.connector.Error:
-        hospital = {"hospital_name": BRAND_NAME, "phone": "+966 11 000 0000", "email": BRAND_EMAIL, "address": "Shaqra, Saudi Arabia"}
+        hospital = {"hospital_name": BRAND_NAME, "phone": "+966 11 000 0000", "email": BRAND_EMAIL, "address": BRAND_ADDRESS}
     return {
         "hospital": hospital,
         "t": t,
@@ -1155,9 +1158,9 @@ def hire(user):
     cursor = conn.cursor()
     try:
         # Your stored procedure creates the employee row and the medical/non-medical row together.
-        # Arguments: name, dept, type, specialty/job title, net pay, period, OUT emp_id
-        result = cursor.callproc("sp_hire_employee", (name, dept_id, emp_type, job_title, None, None, 0))
-        new_id = result[6]
+        # Arguments: name, dept, type, specialty/job title, OUT emp_id
+        result = cursor.callproc("sp_hire_employee", (name, dept_id, emp_type, job_title, 0))
+        new_id = result[4]
         cursor.execute(
             "UPDATE employee SET phone = %s, role = %s, password_hash = %s WHERE emp_id = %s",
             (phone or None, role, generate_password_hash(DEFAULT_PASSWORD), new_id),
@@ -1260,7 +1263,7 @@ def other_doctors(cursor, dept_id, except_id=None):
 def kick_and_move_appointments(emp_id):
     """
     "Kick" = mark the employee as inactive. They can't log in any more and disappear
-    from the lists, but their payroll, visits and other history stay in the database.
+    from the lists, but their visits, treatments and other history stay in the database.
 
     Each upcoming appointment of a kicked doctor goes to another active doctor of the
     same department (specialty):
