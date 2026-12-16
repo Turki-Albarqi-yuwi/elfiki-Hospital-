@@ -316,14 +316,6 @@
             });
         }
 
-        if (parsed.pathname.endsWith("/api/tts")) {
-            // Return 503 so app.js smoothly falls back to browser Web Speech synthesis
-            return new Response(JSON.stringify({ error: "no_key" }), {
-                status: 503,
-                headers: { "Content-Type": "application/json" },
-            });
-        }
-
         return realFetch(input, init);
     };
 

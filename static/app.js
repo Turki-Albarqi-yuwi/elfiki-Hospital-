@@ -3,7 +3,6 @@
 //   1. Saved display & accessibility preferences
 //   2. Header scroll state, responsive popover nav & scroll reveals
 //   3. Homepage Quick-Booking Dock & Filterable Specialists Tabs
-//   4. AI reader (ElevenLabs / browser speech fallback)
 //   5. Settings page sliders
 //   6. Form helpers & accessible :user-invalid ARIA sync
 //   7. Interactive month calendar
@@ -25,7 +24,7 @@ function esc(value) {
 // =====================================================
 // 1. SAVED SETTINGS (localStorage)
 // =====================================================
-const DEFAULT_PREFS = { theme: "light", ai: false, textSize: 100, guiSize: 100, volume: 80, brightness: 100 };
+const DEFAULT_PREFS = { theme: "light", textSize: 100, guiSize: 100, brightness: 100 };
 
 function loadPrefs() {
     try {
@@ -163,19 +162,6 @@ if (themeButton) {
     });
 }
 
-const aiToggle = document.getElementById("aiToggle");
-if (aiToggle) {
-    aiToggle.checked = prefs.ai;
-    aiToggle.addEventListener("change", () => {
-        prefs.ai = aiToggle.checked;
-        savePrefs();
-        if (prefs.ai) {
-            speak(tr("ai_on") + " " + pageSummary());
-        } else {
-            stopSpeaking();
-        }
-    });
-}
 
 
 // =====================================================
@@ -282,82 +268,7 @@ if (doctorTabs && doctorGrid) {
 
 
 // =====================================================
-// 4. AI READER (ElevenLabs / browser fallback)
-// =====================================================
-let currentAudio = null;
-let speakRequest = 0;
-
-function stopSpeaking() {
-    speakRequest++;
-    if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-    }
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-}
-
-function browserVoice(text, volume) {
-    if (!("speechSynthesis" in window)) return;
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = LANG === "ar" ? "ar-SA" : "en-US";
-    utterance.volume = volume;
-    speechSynthesis.speak(utterance);
-}
-
-async function speak(text) {
-    text = (text || "").replace(/\s+/g, " ").trim().slice(0, 600);
-    if (!text) return;
-    stopSpeaking();
-    const myRequest = speakRequest;
-    const volume = prefs.volume / 100;
-    if (volume === 0) return;
-
-    let audioBlob = null;
-    try {
-        const csrfMeta = document.querySelector('meta[name="csrf-token"]');
-        const response = await fetch("/api/tts", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-Token": csrfMeta ? csrfMeta.content : "",
-            },
-            body: JSON.stringify({ text }),
-        });
-        if (response.ok) audioBlob = await response.blob();
-    } catch (e) {
-        // Fallback to browser synthesis
-    }
-    if (myRequest !== speakRequest) return;
-
-    if (audioBlob) {
-        currentAudio = new Audio(URL.createObjectURL(audioBlob));
-        currentAudio.volume = volume;
-        currentAudio.play().catch(() => {});
-    } else {
-        browserVoice(text, volume);
-    }
-}
-
-function pageSummary() {
-    const parts = [...document.querySelectorAll(".message")].map((m) => m.innerText);
-    const heading = document.querySelector("main h1");
-    if (heading) parts.push(heading.innerText);
-    return parts.join(". ");
-}
-
-const READABLE = "h1, h2, h3, p, label, th, td, li, .dept-card, .doctor-card, .utility-link, .slot, .patient-card, .message, .cal-day";
-document.addEventListener("click", (event) => {
-    if (!prefs.ai) return;
-    if (event.target.closest(".topbar, .site-header, input, select, textarea")) return;
-    const element = event.target.closest(READABLE);
-    if (element) speak(element.innerText);
-});
-
-if (prefs.ai) speak(pageSummary());
-
-
-// =====================================================
-// 5. SETTINGS PAGE
+// 4. SETTINGS PAGE
 // =====================================================
 const settingsForm = document.getElementById("settingsForm");
 if (settingsForm) {
@@ -379,10 +290,8 @@ if (settingsForm) {
         });
     });
 
-    document.getElementById("testVoice").addEventListener("click", () => speak(tr("test_voice_text")));
-
     document.getElementById("resetPrefs").addEventListener("click", () => {
-        prefs = { ...DEFAULT_PREFS, theme: prefs.theme, ai: prefs.ai };
+        prefs = { ...DEFAULT_PREFS, theme: prefs.theme };
         savePrefs();
         applyPrefs();
         showSliderValues();
@@ -393,7 +302,7 @@ if (settingsForm) {
 
 
 // =====================================================
-// 6. FORM HELPERS & ACCESSIBLE :user-invalid ARIA SYNC
+// 5. FORM HELPERS & ACCESSIBLE :user-invalid ARIA SYNC
 // =====================================================
 document.querySelectorAll("input[data-min-digits]").forEach((input) => {
     const check = () => {
