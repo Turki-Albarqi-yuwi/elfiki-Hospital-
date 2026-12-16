@@ -23,19 +23,12 @@
             </div>
 
             <div class="range-row">
-                <label for="volume">{{ t('ai_volume') }}</label>
-                <input type="range" id="volume" data-pref="volume" min="0" max="100" step="5">
-                <output for="volume" class="num"></output>
-            </div>
-
-            <div class="range-row">
                 <label for="brightness">{{ t('brightness') }}</label>
                 <input type="range" id="brightness" data-pref="brightness" min="10" max="100" step="5">
                 <output for="brightness" class="num"></output>
             </div>
 
             <div class="button-row">
-                <button type="button" class="btn btn-primary" id="testVoice">{{ t('test_voice') }}</button>
                 <button type="button" class="btn btn-outline" id="resetPrefs">{{ t('reset') }}</button>
             </div>
             <p class="hint">{{ t('saved_auto') }}</p>

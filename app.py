@@ -8,18 +8,15 @@
 # Then open:     http://127.0.0.1:5000
 # =====================================================
 
-import hashlib
 import hmac
 import json
 import os
 import re
 import secrets
-import urllib.error
-import urllib.request
 from datetime import date, datetime, time, timedelta
 from functools import wraps
 
-from flask import (Flask, Response, flash, jsonify, redirect, render_template,
+from flask import (Flask, flash, jsonify, redirect, render_template,
                    request, session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 import mysql.connector
@@ -76,12 +73,6 @@ VISIT_MAX_DAYS = 30
 # Visits to admitted patients are allowed every day.
 CLINIC_CLOSED_DAYS = {4, 5}
 
-# ElevenLabs (AI reader). Get a key at elevenlabs.io and set it before starting the app:
-#   export ELEVENLABS_API_KEY="your-key"      (Linux / Mac)
-# Without a key, the site uses the browser's built-in voice instead.
-ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
-ELEVENLABS_VOICE_ID = "21m00Tcm4TlvDq8ikWAM"     # any voice ID from your ElevenLabs account
-ELEVENLABS_MODEL = "eleven_multilingual_v2"      # this model speaks Arabic and English
 
 
 def make_slots(start, end, minutes=30):
@@ -1375,41 +1366,6 @@ def reschedule_on_hold():
         conn.close()
     for patient_name, doctor, day, slot in booked:
         log_event("REBOOKED", patient_name, details=f"from on hold to doctor ID {doctor} on {day} at {slot}")
-
-# ---------- AI reader (ElevenLabs text-to-speech) ----------
-TTS_CACHE = {}  # saves audio we already made, so the same text doesn't use ElevenLabs credits twice
-
-
-@app.route("/api/tts", methods=["POST"])
-def tts():
-    data = request.get_json(silent=True) or {}
-    text = str(data.get("text", "")).strip()[:800]
-    if not text:
-        return jsonify(error="empty"), 400
-    if not ELEVENLABS_API_KEY:
-        # 503 tells the page to use the browser's own voice instead
-        return jsonify(error="no_key"), 503
-
-    key = hashlib.sha256(text.encode()).hexdigest()
-    if key not in TTS_CACHE:
-        api_request = urllib.request.Request(
-            f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVENLABS_VOICE_ID}?output_format=mp3_44100_128",
-            data=json.dumps({"text": text, "model_id": ELEVENLABS_MODEL}).encode(),
-            headers={"xi-api-key": ELEVENLABS_API_KEY, "Content-Type": "application/json",
-                     "Accept": "audio/mpeg"},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(api_request, timeout=30) as reply:
-                audio = reply.read()
-        except urllib.error.URLError as err:
-            app.logger.warning("ElevenLabs request failed: %s", err)
-            return jsonify(error="tts_failed"), 502
-        if len(TTS_CACHE) > 200:
-            TTS_CACHE.clear()
-        TTS_CACHE[key] = audio
-    return Response(TTS_CACHE[key], mimetype="audio/mpeg")
-
 
 # -----------------------------------------------------
 # Start the development server
