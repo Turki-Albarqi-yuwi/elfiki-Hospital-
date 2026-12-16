@@ -12,8 +12,6 @@ TRANSLATIONS = {
         "nav_primary": "Primary navigation",
         "skip_to_content": "Skip to main content",
         "theme_toggle": "Switch color theme",
-        "ai_reader": "Voice reader",
-        "ai_reader_hint": "Reads the page aloud. Click any text to hear it.",
         "phone_label": "Phone",
         "email_label": "Email",
         "emergency_247": "24/7 Emergency",
@@ -71,7 +69,7 @@ TRANSLATIONS = {
         "visit_title": "Book a Visit",
         "visit_desc": "Visit an admitted patient.",
         "settings_title": "Settings",
-        "settings_desc": "Text size, display scale, brightness, and voice reader.",
+        "settings_desc": "Text size, display scale and brightness.",
         "employees_title": "Employees",
         "employees_desc": "Sign in for physician schedules, HR, and pharmacy operations.",
         "summary_title": "Appointment pass",
@@ -133,10 +131,7 @@ TRANSLATIONS = {
         "settings_sub": "These settings are saved on this device and apply to every page.",
         "text_size": "Text size",
         "gui_size": "Interface size",
-        "ai_volume": "AI voice volume",
         "brightness": "Brightness",
-        "test_voice": "Test voice",
-        "test_voice_text": "Hello, this is the Elfiki-hospital voice reader.",
         "reset": "Reset",
         "saved_auto": "Changes are saved automatically.",
 
@@ -253,7 +248,6 @@ TRANSLATIONS = {
         "prev_month": "Previous month",
         "next_month": "Next month",
         "selected_date": "Selected date",
-        "ai_on": "AI reader is on.",
 
         # ---- Book a Visit: patient search ----
         "patient_query": "Patient's full name or room",
@@ -332,8 +326,6 @@ TRANSLATIONS = {
         "nav_primary": "التنقل الرئيسي",
         "skip_to_content": "انتقل إلى المحتوى الرئيسي",
         "theme_toggle": "تبديل المظهر",
-        "ai_reader": "القارئ الصوتي",
-        "ai_reader_hint": "يقرأ الصفحة بصوت عالٍ. اضغط على أي نص لسماعه.",
         "phone_label": "الهاتف",
         "email_label": "البريد الإلكتروني",
         "emergency_247": "الطوارئ 24/7",
@@ -391,7 +383,7 @@ TRANSLATIONS = {
         "visit_title": "حجز زيارة",
         "visit_desc": "زُر مريضاً منوّماً في المستشفى.",
         "settings_title": "الإعدادات",
-        "settings_desc": "حجم الخط ومقياس الواجهة والسطوع والقارئ الصوتي.",
+        "settings_desc": "حجم الخط ومقياس الواجهة والسطوع.",
         "employees_title": "الموظفون",
         "employees_desc": "دخول الأطباء والموارد البشرية والصيدلية والإدارة.",
         "summary_title": "بطاقة الموعد",
@@ -453,10 +445,7 @@ TRANSLATIONS = {
         "settings_sub": "تُحفظ هذه الإعدادات على هذا الجهاز وتُطبَّق على كل الصفحات.",
         "text_size": "حجم الخط",
         "gui_size": "حجم الواجهة",
-        "ai_volume": "مستوى صوت القارئ",
         "brightness": "السطوع",
-        "test_voice": "تجربة الصوت",
-        "test_voice_text": "مرحباً، هذا هو القارئ الصوتي لمستشفى الفكي.",
         "reset": "إعادة الضبط",
         "saved_auto": "تُحفظ التغييرات تلقائياً.",
 
@@ -573,7 +562,6 @@ TRANSLATIONS = {
         "prev_month": "الشهر السابق",
         "next_month": "الشهر التالي",
         "selected_date": "التاريخ المختار",
-        "ai_on": "تم تشغيل القارئ الصوتي.",
 
         # ---- Book a Visit: patient search ----
         "patient_query": "اسم المريض الكامل أو رقم الغرفة",
@@ -651,7 +639,7 @@ JS_KEYS = [
     "loading", "error_loading", "no_slots", "booked", "full", "pick_doctor_date",
     "pick_date_first", "pick_patient_first", "visits_count", "icu_only", "stable",
     "critical", "room", "phone_short", "pick_date", "pick_time", "pick_patient",
-    "prev_month", "next_month", "selected_date", "ai_on", "test_voice_text",
+    "prev_month", "next_month", "selected_date",
     "patient_not_found", "patient_in_room", "summary_empty",
 ]
 

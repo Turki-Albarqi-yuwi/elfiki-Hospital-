@@ -38,7 +38,7 @@ Benchmarked against Saudi Arabia's leading hospital portals (**Dr. Sulaiman Al H
 1. **Authentic Medical Crest**: Original Wikimedia Commons **Rod of Asclepius** (`logo-asclepius.svg` / `logo-asclepius-dark.svg`) recolored in Royal Medical Emerald & Champagne Gold (light) and Luminous Jade & Soft Gold (dark), paired with dynamic transparent browser tab favicons (`favicon.svg` / `favicon-dark.svg`) and bilingual wordmark (`Elfiki-hospital` / `مستشفى الفكي`).
 2. **Optimized Hospital Photography**: Sunlit modern Saudi hospital exterior, physician consultation clinic, and inpatient recovery suite (`static/img/`, optimized JPEGs with `decoding="async"`).
 3. **Speed-to-Care Architecture**:
-   - Persistent utility bar with `24/7 Emergency`, location, theme toggle, AI voice reader, and language toggle.
+   - Persistent utility bar with `24/7 Emergency`, location, theme toggle, and language toggle.
    - Frosted sticky navbar with crest, single-line links, and signature sculpted pill CTA buttons with circular arrow wells.
    - Daylight hero with integrated **Quick Appointment Finder** dock (Specialty → Physician → Open Slots).
    - Balanced 2+3 **Medical Departments** grid and 2-column filterable **Our Medical Specialists** directory pulling live physicians from MySQL.
